@@ -397,3 +397,60 @@
   outline-offset: 3px;
   border-radius: 3px;
 }
+
+/* ---- Voice stack: chat panel + narration dock ---------------------------- */
+/* Soft entrance for the chat panel and each new message. */
+@media (prefers-reduced-motion: no-preference) {
+  .chat-pop {
+    transform-origin: bottom right;
+    animation: chat-pop 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes chat-pop {
+    from { opacity: 0; transform: translateY(14px) scale(0.96); }
+  }
+  .chat-msg {
+    animation: chat-msg 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes chat-msg {
+    from { opacity: 0; transform: translateY(8px); }
+  }
+  .typing-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: var(--color-ink-faint);
+    animation: typing-bob 1s ease-in-out infinite;
+  }
+  @keyframes typing-bob {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+    30% { transform: translateY(-4px); opacity: 1; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chat-pop, .chat-msg { animation: none; }
+  .typing-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: var(--color-ink-faint);
+  }
+}
+
+/* Follow-along highlight for the section currently being narrated. Gentle
+   plum outline that reads as "you are here", not as an alert. */
+.narrate-active {
+  outline: 3px solid color-mix(in srgb, var(--color-gold) 55%, transparent);
+  outline-offset: -3px;
+  transition: outline-color 0.4s ease;
+  background-color: color-mix(in srgb, var(--color-gold) 6%, transparent);
+}
+@media (forced-colors: active) {
+  .narrate-active { outline-color: Highlight; }
+}
+
+/* [data-narrate-skip] is documentation only (no visible effect). */
+
+/* Corner collision fix: while the chat panel is open, hide the narration dock. */
+body[data-chat-open] .narration-dock { display: none; }

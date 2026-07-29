@@ -14,7 +14,10 @@ export default function VisitStrip() {
   const today = dow == null ? null : hours.find((h) => h.dow === dow)
 
   return (
-    <section className="steel-panel relative z-20 border-b border-cream/10">
+    <section
+      className="steel-panel relative z-20 border-b border-cream/10"
+      data-narrate-live
+    >
       <div className="container-x grid divide-y divide-cream/12 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
         {/* Visit */}
         <a
