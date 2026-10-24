@@ -31,7 +31,7 @@ function highlight(el?: Element | null) {
 export default function NarrationPlayer() {
   const [path] = useLocation()
   const [openPanel, setOpenPanel] = useState(false)
-  const [pillMinimized, setPillMinimized] = useState(false)
+  const [pillMinimized, setPillMinimized] = useState(true)
   const [chunks, setChunks] = useState<Chunk[]>([])
   const [idx, setIdx] = useState(0)
   const [playing, setPlaying] = useState(false)
@@ -41,10 +41,11 @@ export default function NarrationPlayer() {
 
   useEffect(() => warmVoices(), [])
 
-  // Restore the minimize preference (per session, per visit).
+  // The pill starts minimized. Restore the visitor's choice (per session, per
+  // visit): '0' means they opened it, missing or '1' keeps the icon.
   useEffect(() => {
     try {
-      if (sessionStorage.getItem('beckers-narrate-min') === '1') setPillMinimized(true)
+      if (sessionStorage.getItem('beckers-narrate-min') === '0') setPillMinimized(false)
     } catch { /* private mode */ }
   }, [])
 
@@ -193,7 +194,7 @@ export default function NarrationPlayer() {
   }
   const restore = () => {
     setPillMinimized(false)
-    try { sessionStorage.removeItem('beckers-narrate-min') } catch { /* ignore */ }
+    try { sessionStorage.setItem('beckers-narrate-min', '0') } catch { /* ignore */ }
   }
 
   // Dock top offset in REM (not px): the header is rem-sized, so with enlarged
