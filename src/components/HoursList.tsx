@@ -45,18 +45,18 @@ export default function HoursList({
             key={h.day}
             aria-current={isToday ? 'date' : undefined}
             className={`flex items-center justify-between gap-3 rounded-md px-3 py-2 transition-colors ${
-              isToday ? 'bg-brick/12 ring-1 ring-inset ring-brick/35' : ''
+              isToday ? 'bg-brick/8 ring-1 ring-inset ring-brick/40' : ''
             }`}
           >
             <span
               className={`flex min-w-0 items-center gap-2 ${
-                isToday ? 'font-semibold text-brick' : dayColor
+                isToday ? 'font-semibold text-ink' : dayColor
               }`}
             >
               {isToday && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-brick" aria-hidden="true" />}
               {short ? h.short : h.day}
               {isToday && !short && (
-                <span className="rounded-full bg-brick/18 px-2 py-0.5 text-[10px] font-sans font-semibold uppercase tracking-[0.16em] text-brick">
+                <span className="rounded-[3px] bg-brick px-2 py-0.5 text-[12px] font-sans font-semibold text-on-brick">
                   Today
                 </span>
               )}

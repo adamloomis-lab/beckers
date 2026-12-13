@@ -123,8 +123,8 @@ export default function Catering() {
               alt="Dessert bars set out for a celebration in Becker's private room"
               className="h-[420px] w-full object-cover"
             />
-            <span className="absolute bottom-4 left-4 rounded-md bg-paper/95 px-3 py-1.5 text-[12px] font-sans font-semibold uppercase tracking-[0.12em] text-ink">
-              Private Room · Seats up to 40
+            <span className="absolute bottom-4 left-4 rounded-md bg-paper/95 px-3 py-1.5 text-[15px] font-sans font-semibold text-ink">
+              Private room, seats up to 40
             </span>
           </div>
           <div className="reveal">
@@ -192,7 +192,7 @@ export default function Catering() {
                 </p>
                 <a
                   href={company.phoneHref}
-                  className="group relative mt-2 inline-flex items-center gap-2 overflow-hidden rounded bg-brick px-7 py-3.5 font-sans text-[12px] font-semibold uppercase tracking-[0.14em] text-on-brick transition-colors hover:bg-brick-dark"
+                  className="group relative mt-2 inline-flex items-center gap-2 overflow-hidden rounded bg-brick px-7 py-3.5 font-sans text-[15px] font-semibold text-on-brick transition-colors hover:bg-brick-dark"
                 >
                   <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 bg-cream/30 blur-md group-hover:[animation:sheen_0.9s_ease]" />
                   <Phone size={15} /> {company.phone}
@@ -239,7 +239,7 @@ export default function Catering() {
                 <button
                   type="submit"
                   disabled={sending}
-                  className="group relative flex w-full items-center justify-center gap-2.5 overflow-hidden rounded bg-brick px-8 py-4 font-sans text-[13px] font-semibold uppercase tracking-[0.14em] text-on-brick transition-colors hover:bg-brick-dark disabled:opacity-70 disabled:cursor-not-allowed"
+                  className="group relative flex w-full items-center justify-center gap-2.5 overflow-hidden rounded bg-brick px-8 py-4 font-sans text-[15px] font-semibold text-on-brick transition-colors hover:bg-brick-dark disabled:opacity-70 disabled:cursor-not-allowed"
                 >
                   <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 bg-cream/30 blur-md group-hover:[animation:sheen_0.9s_ease]" />
                   {sending ? (

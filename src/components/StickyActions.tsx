@@ -43,13 +43,13 @@ export default function StickyActions() {
         href={company.mapsDir}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center gap-2 rounded-full border border-line bg-card/90 px-5 py-4 font-sans text-[13px] uppercase tracking-[0.12em] font-semibold text-ink shadow-[0_12px_30px_-10px_rgba(52,26,46,0.4)] backdrop-blur-md transition-all duration-300 hover:bg-card"
+        className="flex items-center gap-2 rounded-full border border-line bg-card/90 px-5 py-4 font-sans text-[15px] font-semibold text-ink shadow-[0_12px_30px_-10px_rgba(52,26,46,0.4)] backdrop-blur-md transition-all duration-300 hover:bg-card"
       >
         <MapPin size={18} className="text-gold" aria-hidden="true" /> Directions
       </a>
       <a
         href={company.phoneHref}
-        className="group relative flex items-center gap-2.5 overflow-hidden rounded-full bg-gradient-to-br from-brick to-brick-dark px-7 py-4 font-sans text-[13px] uppercase tracking-[0.12em] font-bold text-on-brick shadow-[0_16px_44px_-8px_rgba(74,36,64,0.6)] ring-1 ring-white/15 transition-all duration-300 hover:scale-[1.04]"
+        className="group relative flex items-center gap-2.5 overflow-hidden rounded-full bg-gradient-to-br from-brick to-brick-dark px-7 py-4 font-sans text-[15px] font-bold text-on-brick shadow-[0_16px_44px_-8px_rgba(74,36,64,0.6)] ring-1 ring-white/15 transition-all duration-300 hover:scale-[1.04]"
       >
         <span
           className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-white/30 blur-md group-hover:[animation:sheen_1s_ease]"

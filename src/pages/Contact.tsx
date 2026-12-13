@@ -83,7 +83,7 @@ export default function Contact() {
               <li className="flex items-start gap-4">
                 <MapPin size={20} className="mt-0.5 shrink-0 text-gold" />
                 <span>
-                  <span className="block text-[12px] font-sans font-semibold uppercase tracking-[0.14em] text-ink-faint">
+                  <span className="block text-[15px] font-sans font-semibold text-ink-faint">
                     Our Location
                   </span>
                   <a href={company.mapsDir} target="_blank" rel="noopener noreferrer" className="mt-1 block text-ink-soft hover:text-brick">
@@ -96,7 +96,7 @@ export default function Contact() {
               <li className="flex items-start gap-4">
                 <Phone size={20} className="mt-0.5 shrink-0 text-gold" />
                 <span>
-                  <span className="block text-[12px] font-sans font-semibold uppercase tracking-[0.14em] text-ink-faint">
+                  <span className="block text-[15px] font-sans font-semibold text-ink-faint">
                     Call Us
                   </span>
                   <a href={company.phoneHref} className="mt-1 block text-ink-soft hover:text-brick">
@@ -115,7 +115,7 @@ export default function Contact() {
             </div>
 
             <div className="mt-9">
-              <h3 className="text-[12px] font-sans font-semibold uppercase tracking-[0.14em] text-ink-faint">
+              <h3 className="text-[15px] font-sans font-semibold text-ink-faint">
                 Connect With Us
               </h3>
               <div className="mt-4 flex items-center gap-3">
@@ -167,7 +167,7 @@ export default function Contact() {
                   </p>
                   <a
                     href={company.phoneHref}
-                    className="group relative mt-2 inline-flex items-center gap-2 overflow-hidden rounded bg-brick px-7 py-3.5 font-sans text-[12px] font-semibold uppercase tracking-[0.14em] text-on-brick transition-colors hover:bg-brick-dark"
+                    className="group relative mt-2 inline-flex items-center gap-2 overflow-hidden rounded bg-brick px-7 py-3.5 font-sans text-[15px] font-semibold text-on-brick transition-colors hover:bg-brick-dark"
                   >
                     <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 bg-cream/30 blur-md group-hover:[animation:sheen_0.9s_ease]" />
                     <Phone size={15} /> {company.phone}
@@ -197,7 +197,7 @@ export default function Contact() {
 
                   {/* Subject as single-select icon cards + a "Join our team" cross-link */}
                   <fieldset>
-                    <legend className="mb-3 block font-sans text-ink-soft text-[12px] font-semibold uppercase tracking-[0.12em]">
+                    <legend className="mb-3 block font-sans text-ink-soft text-[15px] font-semibold">
                       What's this about?
                     </legend>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
@@ -246,7 +246,7 @@ export default function Contact() {
                   <button
                     type="submit"
                     disabled={sending}
-                    className="group relative flex w-full items-center justify-center gap-2.5 overflow-hidden rounded bg-brick px-8 py-4 font-sans text-[13px] font-semibold uppercase tracking-[0.14em] text-on-brick transition-colors hover:bg-brick-dark disabled:opacity-70 disabled:cursor-not-allowed"
+                    className="group relative flex w-full items-center justify-center gap-2.5 overflow-hidden rounded bg-brick px-8 py-4 font-sans text-[15px] font-semibold text-on-brick transition-colors hover:bg-brick-dark disabled:opacity-70 disabled:cursor-not-allowed"
                   >
                     <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 bg-cream/30 blur-md group-hover:[animation:sheen_0.9s_ease]" />
                     {sending ? (
@@ -271,7 +271,7 @@ export default function Contact() {
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
         />
-        <p className="font-sans bg-steel py-3 text-center text-label-sm uppercase tracking-[0.16em] text-cream-faint">
+        <p className="font-sans bg-steel py-3 text-center text-[14px] text-cream-faint">
           Serving Ashtabula &amp; Ashtabula County, Ohio
         </p>
       </section>

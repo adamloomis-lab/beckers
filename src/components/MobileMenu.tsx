@@ -81,7 +81,7 @@ export default function MobileMenu({ open, onClose, links }: MobileMenuProps) {
           </div>
 
           {/* Trust badge with pulsing gold dot */}
-          <span className="mt-7 inline-flex w-fit items-center gap-2 rounded-full border border-gold/40 bg-gold/15 px-3 py-1.5 font-sans text-label-sm uppercase tracking-[0.2em] text-gold-light">
+          <span className="mt-7 inline-flex w-fit items-center gap-2 rounded-full border border-gold/40 bg-gold/15 px-3 py-1.5 font-sans text-[14px] text-gold-light">
             <span className="h-1.5 w-1.5 rounded-full bg-gold animate-pulse" />
             Homestyle Cooking Since {company.established}
           </span>
@@ -93,7 +93,7 @@ export default function MobileMenu({ open, onClose, links }: MobileMenuProps) {
                 key={l.href}
                 href={l.href}
                 onClick={onClose}
-                className={`group flex items-center justify-between border-b border-cream/10 py-4 font-display text-headline-md uppercase text-cream/90 transition-all duration-500 hover:text-gold-light ${
+                className={`group flex items-center justify-between border-b border-cream/10 py-4 font-display text-headline-md text-cream/90 transition-all duration-500 hover:text-gold-light ${
                   shown ? 'translate-x-0 opacity-100' : 'translate-x-6 opacity-0'
                 }`}
                 style={{ transitionDelay: `${120 + i * 70}ms` }}
@@ -116,14 +116,14 @@ export default function MobileMenu({ open, onClose, links }: MobileMenuProps) {
           >
             <a
               href={company.phoneHref}
-              className="flex items-center justify-center gap-2 rounded bg-brick px-6 py-4 font-sans text-label-lg uppercase tracking-widest text-on-brick shadow-lg transition-colors hover:bg-brick-light"
+              className="flex items-center justify-center gap-2 rounded bg-brick px-6 py-4 font-sans text-[15px] text-on-brick shadow-lg transition-colors hover:bg-brick-light"
             >
               <Phone size={18} /> Call {company.phone}
             </a>
             <Link
               href="/menu"
               onClick={onClose}
-              className="flex items-center justify-center gap-2 rounded border-2 border-gold/70 px-6 py-4 font-sans text-label-lg uppercase tracking-widest text-gold-light transition-colors hover:bg-gold hover:text-ink"
+              className="flex items-center justify-center gap-2 rounded border-2 border-gold/70 px-6 py-4 font-sans text-[15px] text-gold-light transition-colors hover:bg-gold hover:text-ink"
             >
               <Utensils size={18} /> See the Menu
             </Link>

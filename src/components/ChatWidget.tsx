@@ -199,7 +199,10 @@ export default function ChatWidget() {
 
   // First-visit nudge, once per session, after the visitor has settled in.
   useEffect(() => {
-    if (open) return
+    // Retired in the bakery-case redesign: no popups over the first screen.
+    // The launcher button is always there for anyone who wants it.
+    const nudge = false
+    if (open || !nudge) return
     let seen = false
     try {
       seen = sessionStorage.getItem('beckers-chat-greeted') === '1'
@@ -351,12 +354,12 @@ export default function ChatWidget() {
           onClick={toggleOpen}
           aria-label={open ? 'Close chat' : 'Chat with us'}
           aria-expanded={open}
-          className={`relative inline-flex items-center justify-center gap-2.5 rounded-full border border-gold/45 bg-brick text-on-brick shadow-[0_14px_34px_rgba(0,0,0,0.35)] transition-all hover:border-gold hover:scale-[1.03] active:scale-95 ${
+          className={`relative inline-flex items-center justify-center gap-2.5 rounded-full border border-ink bg-ink text-cream shadow-[0_14px_34px_rgba(0,0,0,0.35)] transition-all hover:bg-brick hover:border-brick hover:-translate-y-0.5 active:scale-95 ${
             open ? 'h-14 w-14' : 'py-3.5 pl-4 pr-5 min-h-[44px]'
           }`}
         >
           {!open && (
-            <span aria-hidden className="absolute -right-1 -top-1 h-3.5 w-3.5 rounded-full bg-gold ring-2 ring-brick" />
+            <span aria-hidden className="absolute -right-1 -top-1 h-3.5 w-3.5 rounded-full bg-brick ring-2 ring-paper" />
           )}
           {open ? (
             <X size={24} />

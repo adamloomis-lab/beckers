@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react'
 import type { Photo } from '../data/site'
-import HeroSlideshow from './HeroSlideshow'
 
-// Image-backed page header used across the inner pages. Rotates through real
-// food photos behind a plum-tinted overlay that keeps cream type legible.
+// Page header for the inner pages: the inside of the case. Black field, the
+// page name on a tent card, a big left-aligned title, and three real photos
+// sitting on a shelf rail (shown small so they stay sharp).
 // Children render below the subtitle (e.g. buttons).
 export default function PageHero({
   slides,
@@ -18,19 +18,40 @@ export default function PageHero({
   readonly subtitle?: ReactNode
   readonly children?: ReactNode
 }) {
+  const shelf = slides.slice(0, 3)
   return (
-    <section className="relative overflow-hidden">
-      <HeroSlideshow slides={slides} />
-      <div className="smoke-overlay absolute inset-0" />
-      <div className="container-x relative z-10 pt-40 pb-20 text-center md:pt-44 md:pb-24">
-        <p className="eyebrow rise rise-1 text-gold-light">{eyebrow}</p>
-        <h1 className="rise rise-2 mx-auto mt-4 max-w-3xl font-display text-display-lg-mobile font-extrabold text-cream md:text-display-lg">
-          {title}
-        </h1>
-        {subtitle && (
-          <p className="rise rise-3 mx-auto mt-5 max-w-2xl text-body-lg text-cream-dim">{subtitle}</p>
-        )}
-        {children && <div className="rise rise-4 mt-8 flex flex-wrap justify-center gap-4">{children}</div>}
+    <section id="hero" className="steel-panel overflow-hidden pt-20">
+      <div className="container-x grid items-end gap-x-10 gap-y-12 pt-14 pb-14 md:pt-20 md:pb-20 lg:grid-cols-12">
+        <div className="lg:col-span-7">
+          <p className="rise rise-1">
+            <span className="tent tent--chalk">{eyebrow}</span>
+          </p>
+          <h1 className="rise rise-2 mt-7 font-display text-display-lg-mobile text-cream md:text-display-lg">
+            {title}
+          </h1>
+          {subtitle && <p className="rise rise-3 mt-6 max-w-xl text-body-lg text-cream-dim">{subtitle}</p>}
+          {children && <div className="rise rise-4 mt-9 flex flex-wrap gap-4">{children}</div>}
+        </div>
+
+        <div className="rise rise-3 lg:col-span-5">
+          <div className="glass">
+            <ul className="grid grid-cols-3 gap-3 px-3">
+              {shelf.map((s, i) => (
+                <li key={s.src} className="overflow-hidden rounded-t-[4px] bg-card">
+                  <img
+                    src={s.src}
+                    alt={s.alt}
+                    width={480}
+                    height={360}
+                    loading={i === 0 ? 'eager' : 'lazy'}
+                    className="aspect-[4/5] h-full w-full object-cover"
+                  />
+                </li>
+              ))}
+            </ul>
+            <div className="rail" aria-hidden="true" />
+          </div>
+        </div>
       </div>
     </section>
   )
