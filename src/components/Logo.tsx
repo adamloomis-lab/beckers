@@ -12,12 +12,11 @@ export default function Logo({
   return (
     <Link href="/" aria-label="Becker's Restaurant, home" className={`inline-flex ${className}`}>
       <img
-        src={onDark ? '/images/logo-cream.png' : '/images/logo-plum.png'}
+        src={onDark ? '/images/logo-cream.png' : '/images/logo-ink.png'}
         alt="Becker's Restaurant"
         width={472}
         height={301}
         className="h-full w-auto"
-        style={onDark ? undefined : { filter: 'grayscale(1) contrast(5)', mixBlendMode: 'multiply' }}
       />
     </Link>
   )

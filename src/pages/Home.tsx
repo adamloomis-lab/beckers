@@ -67,9 +67,6 @@ export default function Home() {
                 <Phone size={17} aria-hidden="true" /> Call ahead
               </Button>
             </div>
-            <p className="rise rise-5 mt-7 font-sans text-[15px] text-ink-faint">
-              Rated {ratingSummary.value} from {ratingSummary.count}+ Google reviews
-            </p>
           </div>
 
           <div className="rise rise-3 lg:col-span-6">
@@ -240,22 +237,32 @@ export default function Home() {
           </div>
 
           <div className="reveal from-right grid grid-cols-5 gap-4 lg:col-span-7">
+            <figure className="relative col-span-3">
             <img
               src="/images/drinks.jpg"
               alt="Chocolate-dipped party treats wrapped on sticks at Becker's"
               width={1280}
               height={960}
               loading="lazy"
-              className="col-span-3 h-full min-h-[320px] w-full rounded-[6px] object-cover"
+              className="h-full min-h-[320px] w-full rounded-[6px] object-cover"
             />
+              <figcaption className="tent tent--chalk absolute -bottom-3 left-4" style={{ rotate: '-2deg' }}>
+                Party treats
+              </figcaption>
+            </figure>
+            <figure className="relative col-span-2 mt-12">
             <img
               src="/images/catering-roast.jpg"
               alt="A carved roast for a celebration spread"
               width={1280}
               height={960}
               loading="lazy"
-              className="col-span-2 mt-12 h-[calc(100%-3rem)] min-h-[280px] w-full rounded-[6px] object-cover"
+              className="h-full min-h-[280px] w-full rounded-[6px] object-cover"
             />
+              <figcaption className="tent tent--chalk absolute -bottom-3 left-4" style={{ rotate: '1.5deg' }}>
+                Carved roast
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>
@@ -263,8 +270,10 @@ export default function Home() {
       {/* ---------- WHAT FOLKS SAY (one large quote) ---------- */}
       <section className="bg-paper py-20 md:py-32">
         <div className="container-x">
-          <h2 className="sr-only">What folks are saying</h2>
-          <figure className="reveal max-w-5xl">
+          <h2 className="reveal font-sans text-[17px] font-semibold text-brick">
+            Rated {ratingSummary.value} from {ratingSummary.count}+ reviews on Google
+          </h2>
+          <figure className="reveal mt-6 max-w-5xl">
             <blockquote className="font-display text-[clamp(2rem,1.1rem+3.6vw,4.5rem)] font-extrabold leading-[1] tracking-[-0.04em] text-ink [hanging-punctuation:first] [text-indent:-0.42em]">
               &ldquo;{lead.quote}&rdquo;
             </blockquote>
@@ -279,15 +288,12 @@ export default function Home() {
               <li key={r.name}>
                 <figure>
                   <blockquote className="text-body-md text-ink-soft">&ldquo;{r.quote}&rdquo;</blockquote>
-                  <figcaption className="mt-3 font-sans text-[16px] font-semibold text-ink">{r.name}</figcaption>
+                  <figcaption className="mt-4">
+                    <span className="tent tent--sm" style={{ rotate: '-1.5deg' }}>{r.name}</span>
+                  </figcaption>
                 </figure>
               </li>
             ))}
-            <li className="flex items-end">
-              <p className="font-display text-headline-md text-ink">
-                Rated {ratingSummary.value} from {ratingSummary.count}+ reviews on Google.
-              </p>
-            </li>
           </ul>
         </div>
       </section>

@@ -179,8 +179,8 @@
   .tips:hover .tent,
   .tips:focus-visible .tent,
   a.tent:hover {
-    rotate: -3deg;
-    translate: 0 -4px;
+    rotate: 0deg;
+    translate: 0 -9px;
   }
 
   /* ---- Shelf rail: the stainless lip under every row in the case ------- */
