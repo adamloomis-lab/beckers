@@ -29,15 +29,15 @@ export default function CookieBanner() {
     <div
       role="region"
       aria-label="Cookie consent"
-      className="fixed bottom-32 left-3 right-3 z-50 mx-auto max-w-xl rounded-[6px] border border-line-dark bg-card px-4 py-3 shadow-[0_20px_40px_-20px_rgba(23,20,26,0.5)] lg:bottom-4"
+      className="fixed bottom-32 left-3 right-3 z-50 mx-auto max-w-3xl rounded-[6px] lg:flex lg:items-center lg:gap-5 border border-line-dark bg-card px-4 py-3 shadow-[0_20px_40px_-20px_rgba(23,20,26,0.5)] lg:bottom-4"
     >
       <p className="text-[15px] leading-snug text-ink-soft">
         This site uses cookies to keep things running smoothly. We never sell your data.{' '}
-        <Link href="/privacy" className="underline underline-offset-2 hover:text-brick">
+        <Link href="/privacy" className="inline-block py-0.5 underline underline-offset-2 hover:text-brick">
           Privacy Policy
         </Link>
       </p>
-      <div className="mt-3 flex flex-wrap items-center gap-3">
+      <div className="mt-3 flex shrink-0 flex-wrap items-center gap-3 lg:mt-0">
         <button
           onClick={accept}
           className="btn btn--ink !min-h-10 !px-4 !py-1.5 !text-[15px]"
