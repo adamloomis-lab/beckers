@@ -27,8 +27,8 @@ export function FloatField({
     'peer w-full bg-transparent px-4 pt-6 pb-2 font-body text-ink text-body-md placeholder-transparent outline-none'
   const labelCls =
     'pointer-events-none absolute left-4 top-4 origin-left font-sans text-base text-ink-faint transition-all duration-200 ' +
-    'peer-focus:top-2 peer-focus:text-[10px] peer-focus:font-semibold peer-focus:uppercase peer-focus:tracking-[0.14em] peer-focus:text-brick ' +
-    'peer-[:not(:placeholder-shown)]:top-2 peer-[:not(:placeholder-shown)]:text-[10px] peer-[:not(:placeholder-shown)]:uppercase peer-[:not(:placeholder-shown)]:tracking-[0.14em] peer-[:not(:placeholder-shown)]:font-semibold peer-[:not(:placeholder-shown)]:text-ink-faint'
+    'peer-focus:top-2 peer-focus:text-[15px] peer-focus:font-semibold peer-focus: peer-focus: peer-focus:text-brick ' +
+    'peer-[:not(:placeholder-shown)]:top-2 peer-[:not(:placeholder-shown)]:text-[15px] peer-[:not(:placeholder-shown)]: peer-[:not(:placeholder-shown)]: peer-[:not(:placeholder-shown)]:font-semibold peer-[:not(:placeholder-shown)]:text-ink-faint'
   return (
     <div className="group relative rounded-lg border border-line bg-paper transition-all duration-300 focus-within:border-brick/60 focus-within:bg-card focus-within:shadow-[0_10px_30px_-14px_rgba(74,36,64,0.5)]">
       {textarea ? (
@@ -85,7 +85,7 @@ export function IconCardGroup({
 }) {
   return (
     <fieldset>
-      <legend className="mb-3 block font-sans text-ink-soft text-[12px] font-semibold uppercase tracking-[0.12em]">
+      <legend className="mb-3 block font-sans text-ink-soft text-[15px] font-semibold">
         {legend}
       </legend>
       <div className={`grid ${cols} gap-2.5`}>
@@ -128,7 +128,7 @@ export function FluidSelect({
 }) {
   return (
     <div>
-      <label htmlFor={`${idPrefix}-${name}`} className="block font-sans text-ink-soft text-[10px] font-semibold tracking-[0.14em] uppercase mb-2">
+      <label htmlFor={`${idPrefix}-${name}`} className="block font-sans text-ink-soft text-[15px] font-semibold mb-2">
         {label}
       </label>
       <select

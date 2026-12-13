@@ -1,7 +1,7 @@
 import { Link } from 'wouter'
 
-// Becker's script wordmark. `onDark` serves the cream knockout (over hero
-// imagery / plum surfaces); the light surfaces get the plum version.
+// Becker's hand-drawn wordmark. `onDark` serves the chalk knockout for black
+// surfaces; light surfaces get the outline version, pushed to tent-card black.
 export default function Logo({
   onDark = false,
   className = 'h-12 sm:h-14',
@@ -17,6 +17,7 @@ export default function Logo({
         width={472}
         height={301}
         className="h-full w-auto"
+        style={onDark ? undefined : { filter: 'grayscale(1) contrast(5)', mixBlendMode: 'multiply' }}
       />
     </Link>
   )

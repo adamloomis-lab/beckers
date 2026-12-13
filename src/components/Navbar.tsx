@@ -14,59 +14,51 @@ const links = [
   { label: 'Get in Touch', href: '/contact' },
 ]
 
+// Always a solid light bar: the logo, four links and the phone number are on
+// screen on every page. A hairline appears once the page has scrolled.
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [location] = useLocation()
-  const scrolled = useScrolled(40)
-
-  // Solid cream bar once scrolled (or menu open); translucent over the hero.
-  const solid = scrolled || open
-
-  const linkBase = 'font-sans text-[17px] font-medium tracking-wide transition-colors'
-  const linkColor = solid ? 'text-ink-soft hover:text-brick' : 'text-cream hover:text-cream/70'
+  const scrolled = useScrolled(8)
 
   return (
     <header
-      className={`fixed top-0 z-50 w-full transition-colors duration-300 ${
-        solid
-          ? 'border-b border-line bg-paper/95 backdrop-blur-md'
-          : 'border-b border-transparent bg-gradient-to-b from-black/45 to-transparent'
+      className={`fixed top-0 z-50 w-full bg-paper transition-shadow duration-300 ${
+        scrolled ? 'shadow-[0_1px_0_var(--color-line),0_12px_24px_-20px_rgba(23,20,26,0.5)]' : ''
       }`}
     >
-      <nav className="container-x flex h-20 items-center justify-between">
-        <Logo onDark={!solid} />
+      <nav className="container-x flex h-20 items-center justify-between" aria-label="Main">
+        <Logo />
 
-        <div className="hidden items-center gap-8 lg:flex">
-          {links.map((l) => {
-            const active = l.href === location
-            return (
-              <Link
-                key={l.href}
-                href={l.href}
-                className={`${linkBase} ${active ? 'text-brick' : linkColor} ${
-                  active ? 'font-semibold' : ''
-                }`}
-              >
-                {l.label}
-              </Link>
-            )
-          })}
-          <a
-            href={company.phoneHref}
-            className="inline-flex items-center gap-2 rounded bg-brick px-5 py-2.5 font-sans text-[15px] font-semibold text-on-brick transition-colors hover:bg-brick-dark"
-          >
-            <Phone size={16} /> {company.phone}
+        <div className="hidden items-center gap-9 lg:flex">
+          {links
+            .filter((l) => l.href !== '/')
+            .map((l) => {
+              const active = l.href === location
+              return (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  aria-current={active ? 'page' : undefined}
+                  className="link-draw font-sans text-[17px] font-semibold text-ink"
+                >
+                  {l.label}
+                </Link>
+              )
+            })}
+          <a href={company.phoneHref} className="btn btn--ink !min-h-11 !px-5 !py-2.5 tabular-nums">
+            <Phone size={16} aria-hidden="true" /> {company.phone}
           </a>
         </div>
 
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className={solid ? 'text-ink lg:hidden' : 'text-cream lg:hidden'}
+          className="-mr-2 flex h-12 items-center gap-2 px-2 font-sans text-[16px] font-semibold text-ink lg:hidden"
           aria-label="Open menu"
           aria-expanded={open}
         >
-          <Menu size={28} />
+          <Menu size={24} aria-hidden="true" /> Menu
         </button>
       </nav>
 

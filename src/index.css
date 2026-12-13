@@ -1,119 +1,130 @@
-/* Fraunces: a warm, high-contrast old-style display serif with optical sizing
-   + soft/wonk axes — artisanal and editorial (matches the Cambria build). */
-@import '@fontsource-variable/fraunces/full.css';
-@import '@fontsource-variable/fraunces/full-italic.css';
+/* Becker's: "the bakery case". See DESIGN.md for the concept and system.
+   Bricolage Grotesque: heavy, slightly irregular display grotesk that can sit
+   beside the hand-drawn logo. Hanken Grotesk: reading and UI. Knewave: the
+   brush lettering on the tent cards in the real case, used ONLY on tent cards. */
+@import '@fontsource-variable/bricolage-grotesque/wght.css';
+@import '@fontsource-variable/hanken-grotesk/wght.css';
+@import '@fontsource/knewave/latin-400.css';
 @import 'tailwindcss';
 
 @theme {
-  /* Fraunces: high-contrast editorial display serif. Spectral: a refined
-     editorial text serif for readable body prose. Hanken Grotesk: a clean
-     humanist sans reserved for nav, buttons, and small tracked labels. */
-  --font-display: 'Fraunces Variable', ui-serif, Georgia, 'Times New Roman', serif;
-  --font-body: 'Spectral', ui-serif, Georgia, 'Times New Roman', serif;
-  --font-sans: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Hanken Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Hanken Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-card: 'Knewave', 'Bricolage Grotesque Variable', ui-sans-serif, sans-serif;
 
-  /* Blush-cream page base */
-  --color-paper: #fbf4f0;
-  --color-paper-2: #f4ebe4;
-  --color-paper-3: #efe4dc;
+  /* Ground: the white trays in the case */
+  --color-paper: #f5f3ef;
+  --color-paper-2: #ebe8e2;
+  --color-paper-3: #e1ddd5;
   --color-card: #ffffff;
 
-  /* Warm near-black plum type on the cream base. Secondary tones are kept
-     deliberately dark for readable contrast (older-leaning clientele). */
-  --color-ink: #2a1d27;
-  --color-ink-soft: #564751;
-  --color-ink-faint: #6a5c64;
+  /* Ink: tent-card black */
+  --color-ink: #17141a;
+  --color-ink-soft: #46404b;
+  --color-ink-faint: #625c67;
 
-  /* Deep aubergine / plum, used for CTA bands, footer & dark surfaces */
-  --color-steel: #341a2e;
-  --color-steel-2: #3d2037;
-  --color-steel-3: #472941;
-  --color-steel-4: #50324a;
+  /* Dark surfaces: the inside of the case */
+  --color-steel: #17141a;
+  --color-steel-2: #1f1b23;
+  --color-steel-3: #29242e;
+  --color-steel-4: #343039;
 
-  /* Plum, primary accent / CTA (pulled from the brand "Breakroom" purple) */
-  --color-brick: #4a2440;
-  --color-brick-dark: #341a2e;
-  --color-brick-light: #8a5778;
-  --color-on-brick: #fbf1f7;
+  /* Accent: the red tulip papers around the muffins */
+  --color-brick: #b81f3a;
+  --color-brick-dark: #8f1429;
+  --color-brick-light: #ef8497;
+  --color-on-brick: #fdf6f4;
+  --color-liner: #b81f3a;
 
-  /* Gold, the warm secondary accent (eyebrows, icons, star dividers) */
-  --color-gold: #cf9a3c;
-  --color-gold-light: #e0b25c;
+  /* The Breakroom purple from the printed menu: bar and events only */
+  --color-breakroom: #45269c;
+  --color-breakroom-dark: #331b78;
 
-  /* Eyebrow text on light backgrounds — darkened to pass 4.5:1 on #fbf4f0 */
-  --color-eyebrow: #8a5f00;
+  /* Stainless: shelf rails, quiet icon accents (was gold) */
+  --color-gold: #cfcac1;
+  --color-gold-light: #e7e3db;
+  --color-eyebrow: #a3182f;
 
-  /* Cream type on plum / dark surfaces */
-  --color-cream: #fbf1f6;
-  --color-cream-dim: #d9c6d2;
-  --color-cream-faint: #ab93a4;
+  /* Chalk type on dark surfaces */
+  --color-cream: #f7f4ef;
+  --color-cream-dim: #d2ccc8;
+  --color-cream-faint: #a39ca6;
 
-  /* Lines / outlines on the cream base */
-  --color-line: #e7d8cf;
-  --color-line-dark: #d8c6bb;
+  --color-line: #dcd8d0;
+  --color-line-dark: #c6c1b8;
 
-  --color-error: #b4452f;
+  --color-error: #a3182f;
+  --color-focus: #e0405a;
 
-  /* Type scale — Playfair display / Hanken body */
-  --text-display-xl: 84px;
-  --text-display-xl--line-height: 1.02;
-  --text-display-xl--letter-spacing: -0.01em;
-  --text-display-xl--font-weight: 700;
-  --text-display-lg: 58px;
-  --text-display-lg--line-height: 1.04;
-  --text-display-lg--font-weight: 700;
-  --text-display-lg-mobile: 38px;
-  --text-display-lg-mobile--line-height: 1.08;
-  --text-display-lg-mobile--font-weight: 700;
-  --text-headline-lg: 34px;
-  --text-headline-lg--line-height: 1.14;
-  --text-headline-lg--font-weight: 700;
-  --text-headline-md: 28px;
-  --text-headline-md--line-height: 1.18;
+  /* Type scale: big jumps between display and text */
+  --text-display-xl: clamp(3.4rem, 1.1rem + 6.4vw, 7.25rem);
+  --text-display-xl--line-height: 0.92;
+  --text-display-xl--letter-spacing: -0.045em;
+  --text-display-xl--font-weight: 800;
+  --text-display-lg: clamp(2.75rem, 1.6rem + 3.4vw, 4.75rem);
+  --text-display-lg--line-height: 0.96;
+  --text-display-lg--letter-spacing: -0.04em;
+  --text-display-lg--font-weight: 800;
+  --text-display-lg-mobile: 2.75rem;
+  --text-display-lg-mobile--line-height: 0.98;
+  --text-display-lg-mobile--letter-spacing: -0.04em;
+  --text-display-lg-mobile--font-weight: 800;
+  --text-headline-lg: clamp(2rem, 1.5rem + 1.6vw, 2.9rem);
+  --text-headline-lg--line-height: 1.02;
+  --text-headline-lg--letter-spacing: -0.035em;
+  --text-headline-lg--font-weight: 800;
+  --text-headline-md: 1.75rem;
+  --text-headline-md--line-height: 1.08;
+  --text-headline-md--letter-spacing: -0.03em;
   --text-headline-md--font-weight: 700;
-  --text-headline-sm: 21px;
-  --text-headline-sm--line-height: 1.3;
-  --text-headline-sm--font-weight: 600;
-  --text-body-lg: 21px;
-  --text-body-lg--line-height: 1.72;
-  --text-body-md: 18px;
-  --text-body-md--line-height: 1.75;
-  --text-label-lg: 12px;
+  --text-headline-sm: 1.375rem;
+  --text-headline-sm--line-height: 1.2;
+  --text-headline-sm--letter-spacing: -0.02em;
+  --text-headline-sm--font-weight: 700;
+  --text-body-lg: 1.25rem;
+  --text-body-lg--line-height: 1.55;
+  --text-body-md: 1.125rem;
+  --text-body-md--line-height: 1.6;
+  --text-label-lg: 0.8125rem;
   --text-label-lg--line-height: 1.2;
-  --text-label-lg--letter-spacing: 0.22em;
+  --text-label-lg--letter-spacing: 0.02em;
   --text-label-lg--font-weight: 600;
-  --text-label-sm: 11px;
-  --text-label-sm--line-height: 1.2;
-  --text-label-sm--letter-spacing: 0.24em;
+  --text-label-sm: 0.8125rem;
+  --text-label-sm--line-height: 1.3;
+  --text-label-sm--letter-spacing: 0.01em;
   --text-label-sm--font-weight: 600;
 
   --spacing-section-gap: 104px;
   --spacing-margin-mobile: 20px;
-  --spacing-margin-desktop: 56px;
+  --spacing-margin-desktop: 48px;
 
-  --radius-DEFAULT: 6px;
+  --radius-DEFAULT: 4px;
+
+  --ease-tray: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 @layer base {
+  html {
+    scroll-padding-top: 6rem;
+  }
   body {
     background-color: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-body);
     font-size: 18px;
     font-weight: 400;
+    line-height: 1.6;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
-  /* Fraunces tuned for display: full optical size + soft terminals for warmth,
-     a slight wonk for character. */
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    line-height: 1.1;
-    font-optical-sizing: auto;
-    font-variation-settings: 'opsz' 144, 'SOFT' 30, 'WONK' 1;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+    text-wrap: balance;
   }
   a, button:not(:disabled), [role='button'] {
     cursor: pointer;
@@ -128,7 +139,7 @@
   .container-x {
     width: 100%;
     margin-inline: auto;
-    max-width: 80rem;
+    max-width: 86rem;
     padding-inline: var(--spacing-margin-mobile);
   }
   @media (min-width: 768px) {
@@ -137,92 +148,264 @@
     }
   }
 
-  /* Eyebrow — uppercase tracked caption above a heading.
-     Uses --color-eyebrow (dark amber, 4.5:1+ on light paper) for text;
-     gold is kept for decorative icon/divider contexts. */
-  .eyebrow {
-    font-family: var(--font-sans);
-    font-size: var(--text-label-lg);
-    line-height: var(--text-label-lg--line-height);
-    letter-spacing: var(--text-label-lg--letter-spacing);
-    font-weight: 600;
-    text-transform: uppercase;
-    color: var(--color-eyebrow);
+  /* ---- Tent card: the black lettered card that stands in front of each
+     tray in the case. The one place the brush face is used. -------------- */
+  .tent {
+    display: inline-block;
+    background: var(--color-ink);
+    color: var(--color-cream);
+    font-family: var(--font-card);
+    font-weight: 400;
+    font-size: 1.05rem;
+    line-height: 1.05;
+    letter-spacing: 0.01em;
+    padding: 0.5em 0.75em 0.55em;
+    border-radius: 3px;
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.28), 0 10px 18px -10px rgba(0, 0, 0, 0.55);
+    transform-origin: 50% 100%;
+    transition: rotate 0.35s var(--ease-tray), translate 0.35s var(--ease-tray);
+  }
+  .tent--lg { font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); }
+  .tent--sm { font-size: 0.9rem; }
+  .tent--chalk {
+    background: var(--color-cream);
+    color: var(--color-ink);
+  }
+  .tent--red {
+    background: var(--color-brick);
+    color: var(--color-on-brick);
+  }
+  /* Anything that holds a tent card tips it when pointed at */
+  .tips:hover .tent,
+  .tips:focus-visible .tent,
+  a.tent:hover {
+    rotate: -3deg;
+    translate: 0 -4px;
   }
 
-  /* Star divider — centered ★ flanked by hairlines, under section headings */
-  .star-divider {
-    display: flex;
+  /* ---- Shelf rail: the stainless lip under every row in the case ------- */
+  .rail {
+    height: 10px;
+    background: linear-gradient(180deg, #f2efe9 0%, #cfcac1 38%, #a9a49b 100%);
+    box-shadow: 0 8px 14px -8px rgba(0, 0, 0, 0.5);
+  }
+
+  /* ---- Glass: a slow reflection that drifts across the case at rest ---- */
+  .glass {
+    position: relative;
+    overflow: hidden;
+  }
+  .glass::after {
+    content: '';
+    position: absolute;
+    inset: 0 -70%;
+    pointer-events: none;
+    background: linear-gradient(
+      104deg,
+      transparent 38%,
+      rgba(255, 255, 255, 0.16) 45%,
+      rgba(255, 255, 255, 0.04) 52%,
+      rgba(255, 255, 255, 0.12) 56%,
+      transparent 63%
+    );
+    translate: -22% 0;
+  }
+
+  /* ---- Buttons: the fill slides up like a tray being pushed in --------- */
+  .btn {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.75rem;
-    color: var(--color-gold);
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.8rem 1.5rem;
+    border-radius: 4px;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 650;
+    line-height: 1.1;
+    background: var(--btn-bg);
+    color: var(--btn-fg);
+    border: 1.5px solid var(--btn-bd, var(--btn-bg));
+    transition: color 0.3s var(--ease-tray), border-color 0.3s var(--ease-tray), scale 0.15s ease;
   }
-  .star-divider::before,
-  .star-divider::after {
+  .btn::before {
     content: '';
-    width: 44px;
-    height: 1px;
-    background: var(--color-line-dark);
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    background: var(--btn-flood);
+    translate: 0 102%;
+    transition: translate 0.38s var(--ease-tray);
+  }
+  .btn:hover,
+  .btn:focus-visible {
+    color: var(--btn-flood-fg);
+    border-color: var(--btn-flood);
+  }
+  .btn:hover::before,
+  .btn:focus-visible::before {
+    translate: 0 0;
+  }
+  .btn:active { scale: 0.98; }
+  .btn--primary { --btn-bg: var(--color-brick); --btn-fg: var(--color-on-brick); --btn-flood: var(--color-ink); --btn-flood-fg: var(--color-cream); }
+  .btn--outline { --btn-bg: transparent; --btn-fg: var(--color-ink); --btn-bd: var(--color-ink); --btn-flood: var(--color-ink); --btn-flood-fg: var(--color-cream); }
+  .btn--ghost { --btn-bg: transparent; --btn-fg: var(--color-cream); --btn-bd: rgba(247, 244, 239, 0.55); --btn-flood: var(--color-cream); --btn-flood-fg: var(--color-ink); }
+  .btn--cream { --btn-bg: var(--color-cream); --btn-fg: var(--color-ink); --btn-flood: var(--color-brick); --btn-flood-fg: var(--color-on-brick); }
+  .btn--ink { --btn-bg: var(--color-ink); --btn-fg: var(--color-cream); --btn-flood: var(--color-brick); --btn-flood-fg: var(--color-on-brick); }
+
+  /* ---- Nav / text links: an underline that slides in from the left ----- */
+  .link-draw {
+    position: relative;
+    padding-block: 0.35rem;
+  }
+  .link-draw::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--color-brick);
+    scale: 0 1;
+    transform-origin: 0 50%;
+    transition: scale 0.35s var(--ease-tray);
+  }
+  .link-draw:hover::after,
+  .link-draw:focus-visible::after,
+  .link-draw[aria-current='page']::after {
+    scale: 1 1;
   }
 
-  /* Thin accent rule under left-aligned headings */
+  /* ---- Card rows (home index): a black tray slides across on hover ----- */
+  .tray-row {
+    position: relative;
+    isolation: isolate;
+    transition: color 0.3s var(--ease-tray);
+  }
+  .tray-row::before {
+    content: '';
+    position: absolute;
+    inset: 0 calc(var(--spacing-margin-desktop) * -0.5);
+    z-index: -1;
+    background: var(--color-ink);
+    scale: 0 1;
+    transform-origin: 0 50%;
+    transition: scale 0.45s var(--ease-tray);
+  }
+  .tray-row .tray-row__img {
+    opacity: 0;
+    translate: 28px 0;
+    rotate: 2deg;
+    transition: opacity 0.3s var(--ease-tray), translate 0.45s var(--ease-tray), rotate 0.45s var(--ease-tray);
+  }
+  .tray-row .tray-row__sub {
+    color: var(--color-ink-soft);
+    transition: color 0.3s var(--ease-tray);
+  }
+  .tray-row .tray-row__arrow {
+    transition: translate 0.35s var(--ease-tray);
+  }
+  @media (hover: hover) {
+    .tray-row:hover,
+    .tray-row:focus-visible {
+      color: var(--color-cream);
+    }
+    .tray-row:hover::before,
+    .tray-row:focus-visible::before {
+      scale: 1 1;
+    }
+    .tray-row:hover .tray-row__img,
+    .tray-row:focus-visible .tray-row__img {
+      opacity: 1;
+      translate: 0 0;
+      rotate: -2deg;
+    }
+    .tray-row:hover .tray-row__arrow,
+    .tray-row:focus-visible .tray-row__arrow {
+      translate: 8px 0;
+    }
+    .tray-row:hover .tray-row__sub,
+    .tray-row:focus-visible .tray-row__sub {
+      color: var(--color-cream-dim);
+    }
+  }
+
+  /* Photo on a tray: nudges forward when its link is pointed at */
+  .tray-photo {
+    transition: scale 0.6s var(--ease-tray), translate 0.6s var(--ease-tray);
+  }
+  .tips:hover .tray-photo,
+  .tips:focus-visible .tray-photo {
+    scale: 1.05;
+    translate: 0 -2px;
+  }
+
+  /* Small label above a heading. Sentence case, red, no tracking. */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.3;
+    font-weight: 650;
+    color: var(--color-eyebrow);
+  }
+  .steel-panel .eyebrow,
+  .eyebrow.on-dark {
+    color: var(--color-brick-light);
+  }
+
+  /* Legacy divider from the old system: retired. */
+  .star-divider {
+    display: none;
+  }
+
+  /* Short red bar under left-aligned headings */
   .brick-rule {
-    display: inline-block;
-    width: 64px;
-    height: 3px;
-    border-radius: 2px;
-    background: linear-gradient(90deg, var(--color-gold), transparent);
+    display: block;
+    width: 56px;
+    height: 4px;
+    background: var(--color-brick);
   }
 
-  /* Check / bullet for feature lists */
   .check-list li {
     position: relative;
-    padding-left: 1.75rem;
+    padding-left: 1.6rem;
   }
   .check-list li::before {
     content: '';
     position: absolute;
     left: 0;
     top: 0.62em;
-    width: 0.55rem;
-    height: 0.55rem;
-    border-radius: 9999px;
-    background-color: var(--color-gold);
-    box-shadow: 0 0 0 3px rgba(207, 154, 60, 0.2);
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 2px;
+    background-color: var(--color-brick);
   }
 
-  /* Deep-plum panel for CTA bands / footer accents */
+  /* Dark panel: the inside of the case */
   .steel-panel {
     background-color: var(--color-steel);
-    background-image:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 22%),
-      linear-gradient(180deg, var(--color-steel-2), var(--color-steel));
   }
 
   .steel-divider {
     height: 1px;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      var(--color-line-dark) 12%,
-      var(--color-line-dark) 88%,
-      transparent
-    );
+    background: var(--color-line-dark);
   }
 
-  /* White content card with warm hairline border */
   .surface-card {
     background-color: var(--color-card);
     border: 1px solid var(--color-line);
-    border-radius: 10px;
+    border-radius: 6px;
   }
 
   /* Legal / policy page prose */
   .legal-prose h2 {
     font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 24px;
+    font-weight: 800;
+    font-size: 1.6rem;
     color: var(--color-ink);
     margin-top: 2.25rem;
     margin-bottom: 0.5rem;
@@ -233,7 +416,7 @@
   .legal-prose a {
     color: var(--color-brick);
     text-decoration: underline;
-    text-underline-offset: 2px;
+    text-underline-offset: 3px;
   }
   .legal-prose ul {
     list-style: disc;
@@ -244,110 +427,82 @@
   }
   .legal-prose strong {
     color: var(--color-ink);
-    font-weight: 600;
+    font-weight: 650;
+  }
+
+  /* Horizontal tray of photos on phones */
+  .snap-row {
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.75rem;
+    scrollbar-width: thin;
+  }
+  .snap-row > * {
+    scroll-snap-align: start;
+    flex: 0 0 78%;
   }
 }
 
-/* Soft vignette so hero text stays legible over imagery */
-.smoke-overlay {
-  background: linear-gradient(
-    180deg,
-    rgba(38, 20, 33, 0.55) 0%,
-    rgba(38, 20, 33, 0.42) 45%,
-    rgba(38, 20, 33, 0.72) 100%
-  );
-}
-
-/* Branded plum color-grade: multiplies a plum tint into the hero photos so
-   they read intentional and on-brand instead of like raw snapshots. */
-.hero-tint {
-  background-color: #4a2440;
-  mix-blend-mode: multiply;
-  opacity: 0.44;
-}
-
-/* Cinematic scrim stack over the graded photo: edge vignette + a left scrim
-   (so the headline always has contrast) + a bottom scrim into the page. */
-.hero-grade {
-  background:
-    radial-gradient(135% 105% at 28% 36%, transparent 0%, rgba(18, 8, 15, 0.5) 100%),
-    linear-gradient(90deg, rgba(31, 14, 26, 0.92) 0%, rgba(31, 14, 26, 0.45) 44%, rgba(31, 14, 26, 0.04) 100%),
-    linear-gradient(0deg, rgba(27, 11, 22, 0.94) 0%, rgba(27, 11, 22, 0.22) 40%, transparent 70%);
-}
-
-/* Thin gold hairline that draws beside the hero eyebrow */
-.hero-rule {
-  display: inline-block;
-  height: 1px;
-  width: 2.5rem;
-  background: linear-gradient(90deg, var(--color-gold-light), transparent);
-  vertical-align: middle;
-}
-
-/* Slow Ken Burns drift on hero / section media */
-.kenburns {
-  animation: bk-kenburns 30s ease-in-out infinite alternate;
-  transform-origin: center;
-  will-change: transform;
-}
-@keyframes bk-kenburns {
-  from { transform: scale(1.05) translate3d(0, 0, 0); }
-  to { transform: scale(1.13) translate3d(0, -1.5%, 0); }
-}
-
-/* Parallax: useParallax writes --p (0..1 viewport progress); element drifts. */
+/* Parallax hook kept for compatibility (no elements use it now). */
 .parallax {
   transform: translate3d(0, calc((var(--p, 0.5) - 0.5) * 2 * var(--p-amt, 28px)), 0);
-  will-change: transform;
 }
 
-/* ---- Scroll-reveal + entrance motion ---------------------------------- */
+/* ---- Motion: everything slides like a tray, short and level ------------ */
 @media (prefers-reduced-motion: no-preference) {
-  .rise { animation: bk-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
-  .rise-1 { animation-delay: 0.08s; }
-  .rise-2 { animation-delay: 0.2s; }
-  .rise-3 { animation-delay: 0.32s; }
-  .rise-4 { animation-delay: 0.44s; }
-  .rise-5 { animation-delay: 0.56s; }
+  .glass::after {
+    animation: bk-glass 17s ease-in-out infinite alternate;
+  }
+  @keyframes bk-glass {
+    from { translate: -22% 0; }
+    to { translate: 22% 0; }
+  }
+
+  .rise { animation: bk-rise 0.7s var(--ease-tray) both; }
+  .rise-1 { animation-delay: 0.02s; }
+  .rise-2 { animation-delay: 0.08s; }
+  .rise-3 { animation-delay: 0.14s; }
+  .rise-4 { animation-delay: 0.2s; }
+  .rise-5 { animation-delay: 0.26s; }
   @keyframes bk-rise {
-    from { opacity: 0; transform: translateY(22px); filter: blur(3px); }
-    to { opacity: 1; transform: none; filter: blur(0); }
+    from { opacity: 0; translate: -24px 0; }
+    to { opacity: 1; translate: 0 0; }
+  }
+
+  /* Client-side page change: the new page slides in like the next tray */
+  .page-enter { animation: bk-page 0.5s var(--ease-tray) backwards; }
+  @keyframes bk-page {
+    from { opacity: 0; translate: 36px 0; }
+    to { opacity: 1; translate: 0 0; }
   }
 
   .reveal-ready .reveal,
   .reveal-ready .reveal-group > * {
     opacity: 0;
-    transform: translateY(26px) scale(0.985);
-    filter: blur(3px);
-    transition:
-      opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
-      transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
-      filter 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-    will-change: opacity, transform, filter;
+    translate: -30px 0;
+    transition: opacity 0.7s var(--ease-tray), translate 0.7s var(--ease-tray);
+  }
+  .reveal-ready .reveal.from-right {
+    translate: 30px 0;
   }
   .reveal-ready .reveal.is-visible,
   .reveal-ready .reveal-group.is-visible > * {
     opacity: 1;
-    transform: none;
-    filter: blur(0);
+    translate: 0 0;
   }
-  .reveal-ready .reveal-group.is-visible > *:nth-child(2) { transition-delay: 0.1s; }
-  .reveal-ready .reveal-group.is-visible > *:nth-child(3) { transition-delay: 0.2s; }
-  .reveal-ready .reveal-group.is-visible > *:nth-child(4) { transition-delay: 0.3s; }
-  .reveal-ready .reveal-group.is-visible > *:nth-child(5) { transition-delay: 0.4s; }
-  .reveal-ready .reveal-group.is-visible > *:nth-child(6) { transition-delay: 0.5s; }
+  .reveal-ready .reveal-group.is-visible > *:nth-child(2) { transition-delay: 0.05s; }
+  .reveal-ready .reveal-group.is-visible > *:nth-child(3) { transition-delay: 0.1s; }
+  .reveal-ready .reveal-group.is-visible > *:nth-child(4) { transition-delay: 0.15s; }
+  .reveal-ready .reveal-group.is-visible > *:nth-child(5) { transition-delay: 0.2s; }
+  .reveal-ready .reveal-group.is-visible > *:nth-child(6) { transition-delay: 0.25s; }
+  .reveal-ready .reveal-group.is-visible > *:nth-child(7) { transition-delay: 0.3s; }
+  .reveal-ready .reveal-group.is-visible > *:nth-child(8) { transition-delay: 0.35s; }
+  .reveal-ready .reveal-group.is-visible > *:nth-child(n + 9) { transition-delay: 0.4s; }
 
-  .brick-rule {
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s;
-  }
-  .reveal-ready .reveal.is-visible .brick-rule,
-  .reveal-ready .brick-rule.is-visible {
-    transform: scaleX(1);
-  }
-
-  /* ---- Fluid form motion (thank-you card + sheened submit) ------------- */
+  /* ---- Form motion (thank-you card + submit) --------------------------- */
   @keyframes rise {
     from { opacity: 0; transform: translateY(22px); }
     to { opacity: 1; transform: none; }
@@ -363,27 +518,14 @@
     0% { transform: translateX(-120%) skewX(-12deg); }
     100% { transform: translateX(420%) skewX(-12deg); }
   }
-
-  /* ---- Floating CTA glow (mobile capsule + desktop pill) --------------- */
-  @keyframes glow-pulse {
-    0%, 100% { box-shadow: 0 10px 30px -6px rgba(74, 36, 64, 0.55), 0 0 0 0 rgba(207, 154, 60, 0); }
-    50% { box-shadow: 0 14px 38px -6px rgba(74, 36, 64, 0.7), 0 0 22px 3px rgba(207, 154, 60, 0.45); }
-  }
-  .animate-glow-pulse {
-    animation: glow-pulse 2.6s ease-in-out infinite;
-  }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .animate-glow-pulse { animation: none !important; }
-}
+/* The old pulsing glow is retired; the class stays as a no-op. */
+.animate-glow-pulse { animation: none; }
 
 @media (prefers-reduced-motion: reduce) {
   [style*='rise'], [style*='pop'] { animation: none !important; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .kenburns, .parallax { animation: none; transform: none; }
+  .parallax { transform: none; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
@@ -391,15 +533,14 @@
   }
 }
 
-/* WCAG 2.4.7 keyboard focus */
+/* WCAG 2.4.7 keyboard focus: one ring that reads on chalk and on black */
 *:focus-visible {
-  outline: 2px solid var(--color-brick);
+  outline: 3px solid var(--color-focus);
   outline-offset: 3px;
   border-radius: 3px;
 }
 
 /* ---- Voice stack: chat panel + narration dock ---------------------------- */
-/* Soft entrance for the chat panel and each new message. */
 @media (prefers-reduced-motion: no-preference) {
   .chat-pop {
     transform-origin: bottom right;
@@ -438,19 +579,16 @@
   }
 }
 
-/* Follow-along highlight for the section currently being narrated. Gentle
-   plum outline that reads as "you are here", not as an alert. */
+/* Follow-along highlight for the section currently being narrated. */
 .narrate-active {
-  outline: 3px solid color-mix(in srgb, var(--color-gold) 55%, transparent);
+  outline: 3px solid color-mix(in srgb, var(--color-brick) 45%, transparent);
   outline-offset: -3px;
   transition: outline-color 0.4s ease;
-  background-color: color-mix(in srgb, var(--color-gold) 6%, transparent);
+  background-color: color-mix(in srgb, var(--color-brick) 4%, transparent);
 }
 @media (forced-colors: active) {
   .narrate-active { outline-color: Highlight; }
 }
-
-/* [data-narrate-skip] is documentation only (no visible effect). */
 
 /* Corner collision fix: while the chat panel is open, hide the narration dock. */
 body[data-chat-open] .narration-dock { display: none; }

@@ -1,5 +1,5 @@
 import { Link } from 'wouter'
-import { Phone, MapPin, Facebook, Star } from 'lucide-react'
+import { Facebook, Instagram, MapPin, Star } from 'lucide-react'
 import Logo from './Logo'
 import { company, hoursCompact } from '../data/site'
 
@@ -17,79 +17,63 @@ const policies = [
   { label: 'Accessibility', href: '/accessibility' },
 ]
 
+// Official profiles only (from company.social) plus the Google Maps listing.
+const profiles = [
+  { label: 'Facebook', name: "Becker's Restaurant on Facebook", href: company.social.facebook, Icon: Facebook },
+  { label: 'Instagram', name: "Becker's Restaurant on Instagram", href: company.social.instagram, Icon: Instagram },
+  { label: 'Yelp', name: "Becker's Restaurant on Yelp", href: company.social.yelp, Icon: Star },
+  { label: 'Google Maps', name: "Becker's Restaurant on Google Maps", href: company.mapsDir, Icon: MapPin },
+]
+
+const headCls = 'font-sans text-[15px] font-semibold text-ink-faint'
+const linkCls = 'link-draw text-ink'
+
 export default function Footer() {
   const year = new Date().getFullYear()
   return (
-    <footer className="border-t border-line bg-paper-2 text-ink-soft">
-      <div className="container-x grid gap-12 py-16 md:grid-cols-4">
-        <div className="md:col-span-1">
-          <Logo />
-          <p className="mt-5 max-w-xs text-body-md">
+    <footer className="bg-paper text-ink-soft">
+      <div className="container-x grid gap-x-10 gap-y-12 pt-16 pb-12 md:grid-cols-12 md:pt-24">
+        <div className="md:col-span-5">
+          <Logo className="h-28 sm:h-36" />
+          <p className="mt-6 max-w-xs text-body-md">
             Homestyle cooking in the heart of Ashtabula since {company.established}.
           </p>
-          <div className="mt-5 flex items-center gap-3">
-            <a
-              href={company.social.facebook}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-md bg-brick text-cream transition-colors hover:bg-brick-dark"
-              aria-label="Becker's Restaurant on Facebook"
-            >
-              <Facebook size={18} />
-            </a>
-            <a
-              href={company.social.yelp}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-md bg-gold text-ink transition-colors hover:bg-gold-light"
-              aria-label="Becker's Restaurant on Yelp"
-            >
-              <Star size={18} />
-            </a>
-          </div>
         </div>
 
-        <div>
-          <h3 className="font-display text-headline-sm text-ink">Visit</h3>
-          <ul className="mt-5 space-y-4 text-body-md">
-            <li className="flex items-start gap-3">
-              <MapPin size={18} className="mt-0.5 shrink-0 text-gold" />
-              <a href={company.mapsDir} target="_blank" rel="noopener noreferrer" className="hover:text-brick">
-                {company.address.street}
-                <br />
-                {company.address.city}, {company.address.state} {company.address.zip}
-              </a>
-            </li>
-            <li>
-              <a href={company.phoneHref} className="flex items-start gap-3 hover:text-brick">
-                <Phone size={18} className="mt-0.5 shrink-0 text-gold" />
-                <span>{company.phone}</span>
-              </a>
-            </li>
-          </ul>
+        <div className="md:col-span-3">
+          <h3 className={headCls}>Visit</h3>
+          <p className="mt-4 text-body-md">
+            <a href={company.mapsDir} target="_blank" rel="noopener noreferrer" className={linkCls}>
+              {company.address.street}
+            </a>
+            <br />
+            {company.address.city}, {company.address.state} {company.address.zip}
+          </p>
+          <p className="mt-3 text-body-md">
+            <a href={company.phoneHref} className={`${linkCls} tabular-nums`}>
+              {company.phone}
+            </a>
+          </p>
         </div>
 
-        <div>
-          <h3 className="font-display text-headline-sm text-ink">Hours</h3>
-          <ul className="mt-5 space-y-3 text-body-md">
+        <div className="md:col-span-2">
+          <h3 className={headCls}>Hours</h3>
+          <ul className="mt-4 space-y-2 text-body-md">
             {hoursCompact.map((h) => (
-              <li key={h.day} className="flex items-baseline justify-between gap-3">
-                <span className="text-ink-soft">{h.day}</span>
-                <span className="whitespace-nowrap text-ink">{h.time}</span>
+              <li key={h.day}>
+                <span className="block text-ink">{h.day}</span>
+                <span className="block whitespace-nowrap tabular-nums">{h.time}</span>
               </li>
             ))}
           </ul>
-          <p className="font-sans mt-4 text-[12px] uppercase tracking-[0.16em] text-ink-faint">
-            Breakfast · Lunch · Dinner
-          </p>
         </div>
 
-        <div>
-          <h3 className="font-display text-headline-sm text-ink">Explore</h3>
-          <ul className="mt-5 space-y-3 text-body-md">
+        <div className="md:col-span-2">
+          <h3 className={headCls}>Explore</h3>
+          <ul className="mt-4 space-y-2.5 text-body-md">
             {explore.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="hover:text-brick">
+                <Link href={l.href} className={linkCls}>
                   {l.label}
                 </Link>
               </li>
@@ -98,25 +82,43 @@ export default function Footer() {
         </div>
       </div>
 
+      <div className="container-x pb-10">
+        <ul className="flex flex-wrap gap-3 border-t border-line pt-8" aria-label="Becker's elsewhere">
+          {profiles.map(({ label, name, href, Icon }) => (
+            <li key={label}>
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={name}
+                className="btn btn--outline !min-h-12 !px-4 !py-2.5 !text-[15px]"
+              >
+                <Icon size={18} aria-hidden="true" /> {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
       <div className="border-t border-line">
-        <div className="font-sans container-x flex flex-col items-center justify-between gap-4 py-6 text-label-sm uppercase tracking-[0.16em] text-ink-faint sm:flex-row">
+        <div className="container-x flex flex-col items-center justify-between gap-4 py-6 font-sans text-[14px] text-ink-faint sm:flex-row">
           <span className="order-2 sm:order-1">
             © {year} {company.name}. All rights reserved.
           </span>
           <div className="order-1 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 sm:order-2">
             {policies.map((p) => (
-              <Link key={p.href} href={p.href} className="transition-colors hover:text-brick">
+              <Link key={p.href} href={p.href} className="py-1 transition-colors hover:text-brick">
                 {p.label}
               </Link>
             ))}
           </div>
-          <span className="order-3 normal-case tracking-normal">
+          <span className="order-3">
             Website by{' '}
             <a
               href="https://adamloomismarketing.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-ink-soft transition-colors hover:text-brick"
+              className="inline-block py-1 font-semibold text-ink-soft underline underline-offset-4 transition-colors hover:text-brick"
             >
               Adam Loomis Marketing
             </a>

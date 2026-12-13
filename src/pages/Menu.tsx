@@ -3,20 +3,12 @@ import { company, menuSections, menuPdf, menuHero } from '../data/site'
 import PageHero from '../components/PageHero'
 import Button from '../components/Button'
 
-function Star() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M12 2l2.6 6.6L21.5 9l-5.2 4.5L18 21 12 17l-6 4 1.7-7.5L2.5 9l6.9-.4z" />
-    </svg>
-  )
-}
-
 export default function Menu() {
   return (
     <>
       <PageHero
         slides={menuHero}
-        eyebrow="Breakfast · Lunch · Dinner"
+        eyebrow="Breakfast, lunch and dinner"
         title="Always Cooking. Always Worth It."
         subtitle="From sunrise pancakes to dinner steaks, our menu's built on the meals you grew up loving."
       >
@@ -29,9 +21,9 @@ export default function Menu() {
       </PageHero>
 
       {/* ---------- INTRO ---------- */}
-      <section className="bg-paper pt-20 pb-6">
-        <div className="container-x max-w-3xl text-center">
-          <p className="text-body-lg text-ink-soft">
+      <section className="bg-paper pt-16 pb-10 md:pt-20">
+        <div className="container-x">
+          <p className="max-w-3xl text-body-lg text-ink-soft">
             At Becker&rsquo;s, the menu reads like a Sunday morning at Grandma&rsquo;s and a Friday
             night out, all under one roof. Stop in for breakfast at 7, lunch with the crew, or dinner
             with the family. We&rsquo;ll have a seat ready.
@@ -42,14 +34,14 @@ export default function Menu() {
       {/* ---------- CATEGORY NAV ---------- */}
       <nav
         aria-label="Menu sections"
-        className="sticky top-20 z-30 border-y border-line bg-paper/95 backdrop-blur-md"
+        className="sticky top-20 z-30 border-y border-line bg-paper"
       >
-        <div className="container-x flex flex-wrap items-center justify-center gap-x-6 gap-y-2 py-4">
+        <div className="container-x flex flex-wrap items-center gap-x-7 gap-y-1 py-3">
           {menuSections.map((s) => (
             <a
               key={s.id}
               href={`#${s.id}`}
-              className="text-[14px] font-sans font-semibold uppercase tracking-[0.12em] text-ink-soft transition-colors hover:text-brick"
+              className="link-draw font-sans text-[16px] font-semibold text-ink"
             >
               {s.title}
             </a>
@@ -63,25 +55,24 @@ export default function Menu() {
           <section
             key={section.id}
             id={section.id}
-            className={`scroll-mt-36 py-16 md:py-20 ${si % 2 === 1 ? 'bg-paper-2' : ''}`}
+            className={`scroll-mt-40 py-16 md:py-20 ${si % 2 === 1 ? 'bg-paper-2' : ''}`}
           >
             <div className="container-x">
-              <div className="mx-auto max-w-2xl text-center">
-                <h2 className="font-display text-headline-lg text-brick md:text-[40px]">
+              <div className="grid items-end gap-4 border-b-4 border-ink pb-6 md:grid-cols-12">
+                <h2 className="font-display text-display-lg-mobile text-ink md:col-span-7 md:text-display-lg">
                   {section.title}
                 </h2>
-                <div className="star-divider mt-4" aria-hidden="true">
-                  <Star />
-                </div>
-                <p className="mt-4 text-body-md italic text-ink-soft">{section.tagline}</p>
+                <p className="text-body-lg text-ink-soft md:col-span-5 md:text-right">{section.tagline}</p>
               </div>
 
               <div className="mt-12 space-y-12">
                 {section.groups.map((group) => (
                   <div key={group.title}>
-                    <h3 className="font-display text-headline-sm text-ink">{group.title}</h3>
+                    <h3>
+                      <span className="tent tent--lg" style={{ rotate: '-1.5deg' }}>{group.title}</span>
+                    </h3>
                     {group.note && (
-                      <p className="mt-1.5 max-w-3xl text-[14.5px] leading-relaxed text-ink-faint">
+                      <p className="mt-4 max-w-3xl text-[16px] leading-relaxed text-ink-faint">
                         {group.note}
                       </p>
                     )}
@@ -90,15 +81,15 @@ export default function Menu() {
                         {group.items.map((item) => (
                           <li key={item.name} className="border-b border-line/70 pb-4">
                             <div className="flex items-baseline justify-between gap-3">
-                              <span className="font-display text-[20px] font-semibold text-ink">
+                              <span className="font-display text-[21px] font-bold tracking-[-0.02em] text-ink">
                                 {item.name}
                               </span>
                               {item.price && (
-                                <span className="shrink-0 text-[17px] font-semibold text-brick">{item.price}</span>
+                                <span className="shrink-0 text-[17px] font-semibold tabular-nums text-brick">{item.price}</span>
                               )}
                             </div>
                             {item.desc && (
-                              <p className="mt-1 text-[15.5px] leading-relaxed text-ink-soft">{item.desc}</p>
+                              <p className="mt-1 text-[16px] leading-relaxed text-ink-soft">{item.desc}</p>
                             )}
                           </li>
                         ))}
@@ -113,13 +104,13 @@ export default function Menu() {
       </div>
 
       {/* ---------- CTA ---------- */}
-      <section className="steel-panel py-20 text-center">
+      <section className="steel-panel py-20 md:py-28">
         <div className="container-x">
-          <h2 className="font-display text-headline-lg text-cream md:text-[40px]">Hungry Yet?</h2>
-          <p className="mx-auto mt-4 max-w-xl text-body-md text-cream-dim">
+          <h2 className="font-display text-display-lg-mobile text-cream md:text-display-xl">Hungry yet?</h2>
+          <p className="mt-5 max-w-xl text-body-lg text-cream-dim">
             Walk in or call ahead. Either way, we&rsquo;ll take care of you.
           </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-4">
+          <div className="mt-8 flex flex-wrap gap-4">
             <Button href={company.phoneHref} variant="cream">
               <Phone size={15} /> Call {company.phone}
             </Button>

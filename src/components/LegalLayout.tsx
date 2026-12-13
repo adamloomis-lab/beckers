@@ -19,7 +19,7 @@ export default function LegalLayout({
           <h1 className="mt-4 font-display text-display-lg-mobile font-bold text-cream md:text-[52px]">
             {title}
           </h1>
-          <p className="font-sans mt-4 text-label-lg uppercase tracking-[0.18em] text-cream-faint">
+          <p className="font-sans mt-4 text-[15px] text-cream-faint">
             Last updated {updated}
           </p>
         </div>

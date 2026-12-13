@@ -31,7 +31,7 @@ function highlight(el?: Element | null) {
 export default function NarrationPlayer() {
   const [path] = useLocation()
   const [openPanel, setOpenPanel] = useState(false)
-  const [pillMinimized, setPillMinimized] = useState(false)
+  const [pillMinimized, setPillMinimized] = useState(true)
   const [chunks, setChunks] = useState<Chunk[]>([])
   const [idx, setIdx] = useState(0)
   const [playing, setPlaying] = useState(false)
@@ -206,7 +206,7 @@ export default function NarrationPlayer() {
             type="button"
             onClick={restore}
             aria-label="Show 'Listen to this page' button"
-            className="grid h-11 w-11 place-items-center rounded-full border border-line bg-card/95 text-brick shadow-[0_14px_34px_-14px_rgba(52,26,46,0.45)] backdrop-blur transition-all hover:border-brick"
+            className="grid h-11 w-11 place-items-center rounded-full border border-line bg-card/95 text-brick shadow-[0_14px_34px_-14px_rgba(52,26,46,0.45)] backdrop-blur transition-all hover:border-brick hover:-translate-y-0.5"
           >
             <Headphones size={17} />
           </button>
@@ -240,7 +240,7 @@ export default function NarrationPlayer() {
         >
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <p className="font-sans text-[10.5px] font-bold uppercase tracking-[0.14em] text-ink-faint">
+              <p className="font-sans text-[10.5px] font-bold text-ink-faint">
                 Listen to this page
               </p>
               <p className="mt-0.5 truncate font-display text-[16px] font-semibold text-ink">
@@ -311,7 +311,7 @@ export default function NarrationPlayer() {
               setOpenPanel(false)
               minimize()
             }}
-            className="mt-3 inline-flex items-center gap-1 text-[12px] font-semibold uppercase tracking-[0.12em] text-ink-faint transition-colors hover:text-ink"
+            className="mt-3 inline-flex items-center gap-1 text-[15px] font-semibold text-ink-faint transition-colors hover:text-ink"
           >
             <ChevronDown size={12} /> Minimize
           </button>

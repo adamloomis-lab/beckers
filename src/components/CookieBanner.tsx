@@ -29,24 +29,24 @@ export default function CookieBanner() {
     <div
       role="region"
       aria-label="Cookie consent"
-      className="fixed bottom-3 left-3 right-3 z-50 mx-auto max-w-2xl rounded-lg border border-line bg-paper-2 px-5 py-4 shadow-lg"
+      className="fixed bottom-32 left-3 right-3 z-50 mx-auto max-w-xl rounded-[6px] border border-line-dark bg-card px-4 py-3 shadow-[0_20px_40px_-20px_rgba(23,20,26,0.5)] lg:bottom-4"
     >
-      <p className="text-body-md text-ink-soft">
+      <p className="text-[15px] leading-snug text-ink-soft">
         This site uses cookies to keep things running smoothly. We never sell your data.{' '}
-        <Link href="/privacy" className="underline hover:text-brick">
+        <Link href="/privacy" className="underline underline-offset-2 hover:text-brick">
           Privacy Policy
         </Link>
       </p>
       <div className="mt-3 flex flex-wrap items-center gap-3">
         <button
           onClick={accept}
-          className="rounded bg-brick px-5 py-2 text-label-sm font-semibold uppercase tracking-wide text-cream transition-colors hover:bg-brick-dark"
+          className="btn btn--ink !min-h-10 !px-4 !py-1.5 !text-[15px]"
         >
           Sounds Good
         </button>
         <button
           onClick={decline}
-          className="rounded border border-line px-5 py-2 text-label-sm font-semibold uppercase tracking-wide text-ink-soft transition-colors hover:border-brick hover:text-brick"
+          className="btn btn--outline !min-h-10 !px-4 !py-1.5 !text-[15px]"
         >
           No Thanks
         </button>

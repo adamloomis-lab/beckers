@@ -1,10 +1,9 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { Route, Switch, Router, useLocation } from 'wouter'
 import Seo from './components/Seo'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import MobileActionBar from './components/MobileActionBar'
-import StickyActions from './components/StickyActions'
 import CookieBanner from './components/CookieBanner'
 import ChatWidget from './components/ChatWidget'
 import NarrationPlayer from './components/NarrationPlayer'
@@ -23,8 +22,19 @@ import NotFound from './pages/NotFound'
 function Shell() {
   const [location] = useLocation()
 
+  // First paint is never animated (it would delay the largest paint); every
+  // client-side page change after that slides in like the next tray.
+  const first = useRef(location)
+  const navigated = first.current !== location
+  if (navigated) first.current = ''
+
   useEffect(() => {
-    window.scrollTo(0, 0)
+    // Links like /menu#breakfast land on their section; everything else
+    // starts at the top.
+    const id = window.location.hash.slice(1)
+    const target = id ? document.getElementById(id) : null
+    if (target) target.scrollIntoView()
+    else window.scrollTo(0, 0)
   }, [location])
 
   useScrollReveal(location)
@@ -33,9 +43,9 @@ function Shell() {
   return (
     <>
       <Seo path={location} />
-      <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:shadow-lg focus:text-gray-900">Skip to content</a>
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded focus:bg-ink focus:px-5 focus:py-3 focus:text-base focus:font-semibold focus:text-cream">Skip to content</a>
       <Navbar />
-      <main id="main-content">
+      <main id="main-content" key={location} className={navigated ? 'page-enter' : undefined}>
         <Switch>
           <Route path="/" component={Home} />
           <Route path="/menu" component={Menu} />
@@ -51,7 +61,6 @@ function Shell() {
       <Footer />
       <div className="h-16 lg:hidden" aria-hidden="true" />
       <MobileActionBar />
-      <StickyActions />
       <NarrationPlayer />
       <ChatWidget />
       <CookieBanner />

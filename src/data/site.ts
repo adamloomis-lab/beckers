@@ -543,18 +543,18 @@ export const faqs = [
 export type Photo = { src: string; alt: string }
 
 export const homeHero: Photo[] = [
-  { src: '/images/gallery-breakfast-burger.jpg', alt: 'Breakfast sandwich with eggs, cheese, and home fries' },
+  { src: '/images/gallery-breakfast-burger.jpg', alt: 'A breakfast sandwich with eggs, bacon, and home fries' },
   { src: '/images/gallery-ribs.jpg', alt: 'Fall-off-the-bone BBQ ribs' },
   { src: '/images/gallery-pancakes.jpg', alt: 'A tall stack of buttermilk pancakes' },
   { src: '/images/gallery-wings.jpg', alt: 'Crispy buffalo wings' },
-  { src: '/images/gallery-loaded-fries.jpg', alt: 'Loaded fries piled high' },
+  { src: '/images/gallery-loaded-fries.jpg', alt: 'A loaded chili burger with fries' },
   { src: '/images/bakery-cookies.jpg', alt: 'Fresh-baked cookies, muffins, and cinnamon rolls' },
 ]
 
 export const menuHero: Photo[] = [
   { src: '/images/gallery-pancakes.jpg', alt: 'Buttermilk pancakes' },
   { src: '/images/gallery-breakfast-burger.jpg', alt: 'A loaded breakfast plate' },
-  { src: '/images/gallery-sub.jpg', alt: 'A toasted sub sandwich' },
+  { src: '/images/gallery-sub.jpg', alt: 'A mac and cheese hoagie with fries' },
   { src: '/images/gallery-quesadilla.jpg', alt: 'Golden chicken quesadilla' },
   { src: '/images/gallery-rib-plate.jpg', alt: 'A rib dinner plate' },
   { src: '/images/dessert-cake.jpg', alt: 'A slice of layered cake' },
@@ -565,19 +565,19 @@ export const cateringHero: Photo[] = [
   { src: '/images/catering-dessert-bars.jpg', alt: 'A tray of dessert bars' },
   { src: '/images/gallery-ribs.jpg', alt: 'A platter of BBQ ribs' },
   { src: '/images/dessert-cupcakes.jpg', alt: 'Decorated cupcakes' },
-  { src: '/images/gallery-fried-chicken.jpg', alt: 'A golden fried chicken plate' },
+  { src: '/images/gallery-fried-chicken.jpg', alt: 'A grilled pork chop dinner with baked potato and broccoli' },
 ]
 
 export const careersHero: Photo[] = [
   { src: '/images/staff.jpg', alt: "The Becker's Restaurant team" },
-  { src: '/images/gallery-fried-chicken.jpg', alt: 'Fried chicken fresh off the line' },
+  { src: '/images/gallery-fried-chicken.jpg', alt: 'A grilled pork chop dinner with baked potato and broccoli' },
   { src: '/images/gallery-loaded-waffle-fries.jpg', alt: 'Loaded waffle fries' },
-  { src: '/images/drinks.jpg', alt: 'Drinks on a busy weekend' },
+  { src: '/images/drinks.jpg', alt: 'Chocolate-dipped party treats wrapped on sticks' },
 ]
 
 export const contactHero: Photo[] = [
   { src: '/images/gallery-breakfast-burger.jpg', alt: 'Breakfast sandwich and home fries' },
-  { src: '/images/gallery-sub.jpg', alt: 'A toasted sub sandwich' },
+  { src: '/images/gallery-sub.jpg', alt: 'A mac and cheese hoagie with fries' },
   { src: '/images/gallery-pancakes.jpg', alt: 'A pancake stack' },
   { src: '/images/gallery-rib-plate.jpg', alt: 'A rib dinner plate' },
 ]
@@ -587,16 +587,62 @@ export const foodGallery: Photo[] = [
   { src: '/images/gallery-ribs.jpg', alt: 'BBQ ribs' },
   { src: '/images/gallery-wings.jpg', alt: 'Buffalo wings' },
   { src: '/images/gallery-pancakes.jpg', alt: 'Buttermilk pancakes' },
-  { src: '/images/gallery-loaded-fries.jpg', alt: 'Loaded fries' },
-  { src: '/images/gallery-fried-chicken.jpg', alt: 'Fried chicken plate' },
-  { src: '/images/gallery-sub.jpg', alt: 'A toasted sub' },
+  { src: '/images/gallery-loaded-fries.jpg', alt: 'A loaded chili burger with fries' },
+  { src: '/images/gallery-fried-chicken.jpg', alt: 'A grilled pork chop dinner with baked potato and broccoli' },
+  { src: '/images/gallery-sub.jpg', alt: 'A mac and cheese hoagie with fries' },
   { src: '/images/gallery-quesadilla.jpg', alt: 'Chicken quesadilla' },
-  { src: '/images/gallery-philly-fries.jpg', alt: 'Philly cheesesteak with fries' },
+  { src: '/images/gallery-philly-fries.jpg', alt: 'Loaded waffle fries with jalapeños' },
   { src: '/images/gallery-melt-fries.jpg', alt: 'A grilled melt with fries' },
-  { src: '/images/gallery-taco-salad.jpg', alt: 'A loaded taco salad' },
+  { src: '/images/gallery-taco-salad.jpg', alt: 'A chef salad in a bread bowl' },
   { src: '/images/bakery-cookies.jpg', alt: 'Fresh-baked M&M cookies, muffins, and iced cinnamon rolls' },
   { src: '/images/bar-margarita.jpg', alt: 'A salted-rim margarita from the full bar' },
   { src: '/images/bakery-case.jpg', alt: 'The Becker’s bakery case full of muffins' },
   { src: '/images/bar-raspberry-cocktail.jpg', alt: 'A fresh raspberry cocktail from the bar' },
   { src: '/images/dessert-cake.jpg', alt: 'A slice of layered cake' },
+]
+
+// ---------------------------------------------------------------------------
+// The case (home hero): six real plates, each named as it is on the printed
+// menu, each linking to its section of the menu page.
+// ---------------------------------------------------------------------------
+export const caseItems = [
+  { src: '/images/gallery-pancakes.jpg', alt: 'A tall stack of pancakes with eggs and bacon', label: 'Pancakes', href: '/menu#breakfast' },
+  { src: '/images/gallery-breakfast-burger.jpg', alt: 'A breakfast sandwich with eggs, bacon, and home fries', label: 'Breakfast Sandwich', href: '/menu#breakfast' },
+  { src: '/images/bakery-cookies.jpg', alt: 'Fresh-baked jumbo cookies, muffins, and iced cinnamon rolls', label: 'Jumbo Cookies', href: '/menu#bakery-bar' },
+  { src: '/images/gallery-ribs.jpg', alt: 'A rack of BBQ ribs with coleslaw and baked beans', label: 'BBQ Ribs', href: '/menu#dinner' },
+  { src: '/images/gallery-quesadilla.jpg', alt: 'Golden chicken quesadilla', label: 'Quesadilla', href: '/menu#appetizers' },
+  { src: '/images/bar-margarita.jpg', alt: 'A salted-rim margarita from the full bar', label: 'Margaritas', href: '/menu#bakery-bar' },
+]
+
+// Mammoth muffin flavours, as listed on the printed menu and the cards in the case.
+export const muffinFlavors = [
+  'Blueberry',
+  'Double Chocolate',
+  'Apple Cinnamon',
+  'Banana Nut',
+  'Boston Cream',
+  'Black Forest',
+  'Cranberry Orange Nut',
+  'Chocolate Peanut Butter',
+  'Morning Glory',
+]
+
+// Home index: everything on the card, one row each.
+export const homeIndex = [
+  { title: 'Breakfast', sub: 'Served all day, the way it should be.', href: '/menu#breakfast', img: '/images/gallery-pancakes.jpg' },
+  { title: 'Lunch', sub: 'Sandwiches, soups, and plates that hold up to a workday.', href: '/menu#lunch', img: '/images/gallery-sub.jpg' },
+  { title: 'Dinner', sub: 'Homestyle classics, fresh off the line.', href: '/menu#dinner', img: '/images/gallery-fried-chicken.jpg' },
+  { title: 'Bakery and bar', sub: 'Save room, and grab a drink.', href: '/menu#bakery-bar', img: '/images/dessert-pie.jpg' },
+  { title: 'Catering', sub: 'We bring the food. You enjoy the day.', href: '/catering', img: '/images/catering-roast.jpg' },
+  { title: 'Join our team', sub: 'Good people. Good tips. Good food on every shift.', href: '/careers', img: '/images/staff.jpg' },
+]
+
+// Home photo wall: plates with their tent cards.
+export const plateWall = [
+  { src: '/images/gallery-wings.jpg', alt: 'Crispy buffalo wings', label: 'Buffalo wings' },
+  { src: '/images/gallery-fried-chicken.jpg', alt: 'A grilled pork chop dinner with baked potato and broccoli', label: 'Pork chop dinner' },
+  { src: '/images/gallery-pasta.jpg', alt: 'Spaghetti and meatballs with a breadstick', label: 'Spaghetti and meatballs' },
+  { src: '/images/gallery-rib-plate.jpg', alt: 'A rib dinner with corn and baked beans', label: 'Rib dinner' },
+  { src: '/images/gallery-taco-salad.jpg', alt: 'A chef salad in a bread bowl', label: 'Bread bowl salad' },
+  { src: '/images/gallery-philly-fries.jpg', alt: 'Loaded waffle fries with jalapeños', label: 'Loaded waffle fries' },
 ]
