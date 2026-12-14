@@ -35,7 +35,7 @@ open/closed line in the hero. "Mammoth" (everything served too big) lives on in 
 | ink / dark field | `#17141a` | tent-card black |
 | muted | `#46404b`, `#625c67` | AA on ground |
 | line / stainless | `#dcd8d0`, `#cfcac1` | shelf rails |
-| accent | `#b81f3a` | the red tulip papers around the muffins |
+| accent | `#45269c` | the purple from the logo (logo colours are purple, white, black) |
 | second field | `#45269c` | The Breakroom purple on the menu cover; bar and events only |
 
 Token names from the earlier build (`brick`, `steel`, `gold`, `cream`) are kept and remapped

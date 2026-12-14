@@ -30,21 +30,21 @@
   --color-steel-3: #29242e;
   --color-steel-4: #343039;
 
-  /* Accent: the red tulip papers around the muffins */
-  --color-brick: #b81f3a;
-  --color-brick-dark: #8f1429;
-  --color-brick-light: #ef8497;
-  --color-on-brick: #fdf6f4;
-  --color-liner: #b81f3a;
+  /* Accent: the purple from the logo (logo colours are purple, white, black) */
+  --color-brick: #45269c;
+  --color-brick-dark: #331b78;
+  --color-brick-light: #b7a4f5;
+  --color-on-brick: #f8f6ff;
+  --color-liner: #45269c;
 
-  /* The Breakroom purple from the printed menu: bar and events only */
+  /* Same logo purple, kept as its own token for the events field */
   --color-breakroom: #45269c;
   --color-breakroom-dark: #331b78;
 
   /* Stainless: shelf rails, quiet icon accents (was gold) */
   --color-gold: #cfcac1;
   --color-gold-light: #e7e3db;
-  --color-eyebrow: #a3182f;
+  --color-eyebrow: #3d2190;
 
   /* Chalk type on dark surfaces */
   --color-cream: #f7f4ef;
@@ -55,7 +55,7 @@
   --color-line-dark: #c6c1b8;
 
   --color-error: #a3182f;
-  --color-focus: #e0405a;
+  --color-focus: #8b6cf5;
 
   /* Type scale: big jumps between display and text */
   --text-display-xl: clamp(3.4rem, 1.1rem + 6.4vw, 7.25rem);
@@ -171,6 +171,13 @@
     background: var(--color-cream);
     color: var(--color-ink);
   }
+  /* On the purple events field the accent would vanish, so it turns to ink. */
+  .bg-breakroom {
+    --color-brick: var(--color-ink);
+    --color-brick-light: var(--color-cream);
+    --color-focus: var(--color-cream);
+  }
+
   .tent--red {
     background: var(--color-brick);
     color: var(--color-on-brick);
@@ -344,7 +351,7 @@
     translate: 0 -2px;
   }
 
-  /* Small label above a heading. Sentence case, red, no tracking. */
+  /* Small label above a heading. Sentence case, purple, no tracking. */
   .eyebrow {
     font-family: var(--font-sans);
     font-size: 0.9375rem;
@@ -362,7 +369,7 @@
     display: none;
   }
 
-  /* Short red bar under left-aligned headings */
+  /* Short purple bar under left-aligned headings */
   .brick-rule {
     display: block;
     width: 56px;
