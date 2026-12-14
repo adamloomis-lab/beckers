@@ -40,6 +40,7 @@ export default function Home() {
             <p
               className="rise rise-1 flex min-h-7 flex-wrap pr-14 lg:pr-0 items-center gap-x-3 gap-y-1 font-sans text-[16px] font-semibold text-ink"
               aria-live="polite"
+              data-narrate-skip
             >
               <span
                 aria-hidden="true"

@@ -56,7 +56,7 @@ export default function HoursList({
               {isToday && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-brick" aria-hidden="true" />}
               {short ? h.short : h.day}
               {isToday && !short && (
-                <span className="rounded-[3px] bg-brick px-2 py-0.5 text-[12px] font-sans font-semibold text-on-brick">
+                <span data-narrate-skip className="rounded-[3px] bg-brick px-2 py-0.5 text-[12px] font-sans font-semibold text-on-brick">
                   Today
                 </span>
               )}
