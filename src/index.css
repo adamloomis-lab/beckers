@@ -171,6 +171,79 @@
     background: var(--color-cream);
     color: var(--color-ink);
   }
+  /* ---- Hero flow: the living purple field behind every page hero ------- */
+  .hero-flow {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: linear-gradient(128deg, #24105c 0%, #3a1f8a 38%, #45269c 62%, #5a33c2 100%);
+    --color-brick: var(--color-ink);
+    --color-brick-light: #d3c7ff;
+    --color-focus: var(--color-cream);
+  }
+  .hero-flow > :not(.hero-flow__bg) {
+    position: relative;
+    z-index: 1;
+  }
+  .hero-flow__bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .hero-flow__current {
+    position: absolute;
+    border-radius: 50%;
+    will-change: transform;
+  }
+  .hero-flow__current--a {
+    width: 70vmax;
+    height: 70vmax;
+    left: -18vmax;
+    top: -34vmax;
+    background: radial-gradient(closest-side, rgba(150, 112, 255, 0.6), rgba(150, 112, 255, 0));
+  }
+  .hero-flow__current--b {
+    width: 62vmax;
+    height: 62vmax;
+    right: -20vmax;
+    bottom: -30vmax;
+    background: radial-gradient(closest-side, rgba(214, 120, 255, 0.42), rgba(214, 120, 255, 0));
+  }
+  .hero-flow__current--c {
+    width: 48vmax;
+    height: 48vmax;
+    left: 34%;
+    top: 8%;
+    background: radial-gradient(closest-side, rgba(20, 8, 60, 0.55), rgba(20, 8, 60, 0));
+  }
+  .hero-flow__ribbons {
+    position: absolute;
+    left: 0;
+    top: 6%;
+    width: max(200%, 2600px);
+    height: 82%;
+  }
+  .hero-flow__ribbon {
+    fill: none;
+    stroke: #ffffff;
+    vector-effect: non-scaling-stroke;
+  }
+  .hero-flow__ribbon--1 { stroke-width: 1.5; stroke-opacity: 0.16; }
+  .hero-flow__ribbon--2 { stroke-width: 20; stroke-opacity: 0.04; }
+  .hero-flow__ribbon--3 { stroke-width: 1.5; stroke-opacity: 0.11; }
+  .hero-flow__edge {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: max(200%, 1800px);
+    height: clamp(44px, 7vw, 96px);
+  }
+  .hero-flow__edge--back {
+    height: clamp(58px, 9vw, 124px);
+  }
+
   /* On the purple events field the accent would vanish, so it turns to ink. */
   .bg-breakroom {
     --color-brick: var(--color-ink);
@@ -460,6 +533,31 @@
 
 /* ---- Motion: everything slides like a tray, short and level ------------ */
 @media (prefers-reduced-motion: no-preference) {
+  .hero-flow__current--a { animation: bk-current-a 19s ease-in-out infinite alternate; }
+  .hero-flow__current--b { animation: bk-current-b 23s ease-in-out infinite alternate; }
+  .hero-flow__current--c { animation: bk-current-c 27s ease-in-out infinite alternate; }
+  .hero-flow__ribbon--1 { animation: bk-flow 38s linear infinite; }
+  .hero-flow__ribbon--2 { animation: bk-flow 56s linear infinite reverse; }
+  .hero-flow__ribbon--3 { animation: bk-flow 47s linear infinite; }
+  .hero-flow__edge--back { animation: bk-flow 26s linear infinite reverse; }
+  .hero-flow__edge--front { animation: bk-flow 34s linear infinite; }
+  @keyframes bk-flow {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes bk-current-a {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(22vmax, 12vmax) scale(1.18); }
+  }
+  @keyframes bk-current-b {
+    from { transform: translate(0, 0) scale(1.1); }
+    to { transform: translate(-26vmax, -10vmax) scale(0.9); }
+  }
+  @keyframes bk-current-c {
+    from { transform: translate(-10vmax, 6vmax) scale(0.9); }
+    to { transform: translate(14vmax, -8vmax) scale(1.25); }
+  }
+
   .glass::after {
     animation: bk-glass 17s ease-in-out infinite alternate;
   }

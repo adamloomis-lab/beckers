@@ -1,16 +1,18 @@
 import Button from '../components/Button'
+import HeroFlow from '../components/HeroFlow'
 
 // 404: an empty tray in the case, with its card still standing.
 export default function NotFound() {
   return (
-    <section className="steel-panel flex min-h-[86vh] items-center pt-20">
-      <div className="container-x grid items-center gap-x-12 gap-y-12 py-16 lg:grid-cols-12">
+    <section className="hero-flow flex min-h-[86vh] items-center pt-20">
+      <HeroFlow />
+      <div className="container-x grid w-full items-center gap-x-12 gap-y-12 pt-16 pb-32 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <p className="font-sans text-[16px] font-semibold text-cream-faint">Page not found (404)</p>
+          <p className="font-sans text-[16px] font-semibold text-brick-light">Page not found (404)</p>
           <h1 className="mt-4 font-display text-display-lg-mobile text-cream md:text-display-xl">
             This tray is empty.
           </h1>
-          <p className="mt-6 max-w-md text-body-lg text-cream-dim">
+          <p className="mt-6 max-w-md text-body-lg text-cream">
             The page you were looking for isn&rsquo;t in the case. The rest of the shelves are full.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">

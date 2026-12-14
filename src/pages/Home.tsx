@@ -12,6 +12,7 @@ import Button from '../components/Button'
 import HoursList from '../components/HoursList'
 import VisitStrip from '../components/VisitStrip'
 import Case from '../components/Case'
+import HeroFlow from '../components/HeroFlow'
 import { useOpenStatus } from '../hooks/useOpenStatus'
 
 // Hand-placed tilt for the tent cards on the flavour shelf.
@@ -34,37 +35,38 @@ export default function Home() {
   return (
     <>
       {/* ---------- HERO: THE CASE ---------- */}
-      <section id="hero" className="bg-paper pt-20">
-        <div className="container-x grid items-center gap-x-12 gap-y-12 pt-10 pb-14 md:pt-16 md:pb-20 lg:grid-cols-12">
+      <section id="hero" className="hero-flow pt-20">
+        <HeroFlow edge="ink" />
+        <div className="container-x grid items-center gap-x-12 gap-y-12 pt-10 pb-28 md:pt-16 md:pb-36 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <p
-              className="rise rise-1 flex min-h-7 flex-wrap pr-14 lg:pr-0 items-center gap-x-3 gap-y-1 font-sans text-[16px] font-semibold text-ink"
+              className="rise rise-1 flex min-h-7 flex-wrap pr-14 lg:pr-0 items-center gap-x-3 gap-y-1 font-sans text-[16px] font-semibold text-cream"
               aria-live="polite"
               data-narrate-skip
             >
               <span
                 aria-hidden="true"
-                className={`h-2.5 w-2.5 rounded-full ${status && !status.open ? 'bg-ink-faint' : 'bg-brick'}`}
+                className={`h-2.5 w-2.5 rounded-full ${status && !status.open ? 'bg-cream/45' : 'bg-brick-light'}`}
               />
               {status ? status.line : 'Open seven days from 7 am'}
-              {status?.meal && <span className="text-ink-faint">{status.meal}</span>}
+              {status?.meal && <span className="text-brick-light">{status.meal}</span>}
             </p>
-            <h1 className="mt-5 -ml-[0.04em] font-display text-display-xl text-ink">
+            <h1 className="mt-5 -ml-[0.04em] font-display text-display-xl text-cream">
               Real food.
               <br />
               Real people.
               <br />
-              Real <span className="text-brick">Ashtabula.</span>
+              Real <span className="text-brick-light">Ashtabula.</span>
             </h1>
-            <p className="rise rise-3 mt-7 max-w-md text-body-lg text-ink-soft">
+            <p className="rise rise-3 mt-7 max-w-md text-body-lg text-cream">
               Three meals a day, seven days a week. Homestyle cooking and big portions since{' '}
               {company.established}.
             </p>
             <div className="rise rise-4 mt-8 flex flex-wrap gap-3">
-              <Button href="/menu">
+              <Button href="/menu" variant="cream">
                 See the menu <ArrowRight size={18} aria-hidden="true" />
               </Button>
-              <Button href={company.phoneHref} variant="outline">
+              <Button href={company.phoneHref} variant="ghost">
                 <Phone size={17} aria-hidden="true" /> Call ahead
               </Button>
             </div>

@@ -71,3 +71,7 @@ so every page inherits the system.
 - The desktop floating Directions / Call cluster and the chat teaser popup are removed. Phone
   is in the nav on every page; chat and listen remain as single buttons.
 - The Breakroom is not named in copy until the owner confirms what it is. Only its purple is used.
+
+## Hero flow (added 2026-12-14)
+
+Every page hero (home, inner pages, 404) sits on a moving purple field, `HeroFlow` plus `.hero-flow` in `src/index.css`: three slow currents of lighter and deeper purple, three ribbon lines drifting sideways, and a poured-glaze wave edge that flows into the next section. Transforms only, off under reduced motion. Inside it the accent token turns to ink and the highlight to pale lavender so buttons and focus stay visible.
