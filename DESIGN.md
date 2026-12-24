@@ -1,77 +1,52 @@
-# Becker's Restaurant: design system
+# Becker's Restaurant: design notes
 
 ## Brief
+A family restaurant at 1601 West Prospect Road, Ashtabula, Ohio. People come to the site to check hours and the menu, get directions or call. The owners also want catering jobs, private room bookings and applications. Most visitors are local and on a phone.
 
-- Subject: Becker's Restaurant, 1601 West Prospect Road, Ashtabula, Ohio. Open since 1985.
-- Audience: locals and families, an older-leaning crowd, people deciding where to eat today.
-- Job: show the food, the hours and how to get there; take catering, room and job enquiries.
-- Stack: the existing Vite + React + Tailwind 4 + wouter build with static prerender. No new
-  runtime libraries; motion is CSS and IntersectionObserver.
+## Three concepts
+| Concept | Anchor | Original | Fit | Buildable | Portable (low is good) |
+|---|---|---|---|---|---|
+| **Ashtabula's home plate** | "Becker" is the owner's softball nickname, the logo has a jersey tail, and the food is homestyle plates | 5 | 5 | 5 | 1 |
+| The bakery case | Hand-lettered flavor cards in the real glass case | 4 | 4 | 4 | 3 |
+| Lake effect | Ashtabula weather decides what you order | 4 | 3 | 3 | 4 |
+
+The first wins because nobody else can use it. The bakery case became the muffin box inside it.
 
 ## Concept card
+- **Idea:** the restaurant is home plate, and every meal slides into a base.
+- **Metaphor:** a ball diamond, dyed like the crew's purple tie-dye shirts.
+- **Signature:** a home plate on slowly turning tie-dye. Pick a meal and the real dish slides in. A chalk line then draws itself from base to base, down to home at the bottom.
+- **Emotion:** hungry, and among friends.
+- **Motion verb:** slide in. Fast start, long skid, a puff of chalk.
+- **Screenshot:** the pancakes on home plate over the purple swirl.
 
-```
-Idea:        The site is the glass bakery case by the door: everything Becker's
-             offers sits on a shelf behind a black hand-lettered tent card.
-Metaphor:    A diner bakery case. Trays, shelves, stainless rails, tent cards, glass.
-Signature:   The hero case: six real plates on two shelves, each with its tent
-             card, behind glass with a slow drifting reflection.
-Emotion:     Walking in the door hungry and seeing the case.
-Motion verb: Slide like a tray. Level, short, from the side. Cards tip when touched.
-Screenshot:  The muffin shelf: the real case photo beside a wall of flavour cards.
-```
+## System
+- **Color:** dye `#45269c`, bright `#5a35bd`, deep `#2b1466`, night `#150733`, black `#0b0614`, chalk `#fdfcff`, lilac `#e9e1fb`, mid `#b9a0ec`. Purple, black and white only. Never red.
+- **Type:** Chicle for headings, because its swelling strokes echo the logo. Atkinson Hyperlegible Next for everything you read.
+- **Shape:** square corners, except the bases, which are rounded like the real ones. Buttons are home plates turned on their side.
+- **Chalk line:** any section with `data-field` gets one. It joins every base and `data-way` marker in order. Home, catering and our story use it.
+- **Page openings:** each one is different. Home has the plate picker, catering has one huge plate on its side, the private room has 40 seats to fill, careers has the shirt, and visit has the hours board. The seat count goes into the booking form.
+- **Phones:** the chalk line only runs in the gaps between stops, so it never crosses words.
+- **Cookie bar:** asks once per visit, steps aside while you scroll down, and never blocks anything.
+- **Easing:** `cubic-bezier(0.06, 0.82, 0.14, 1)` everywhere.
+- **Idle:** the dye keeps turning, only while it is on screen.
+- **Reduced motion:** nothing moves, and every plate is already on its base.
 
-Anchor: the real case at Becker's and its black tent cards ("Boston Cream", "Morning Glory"),
-photographed in `public/images/bakery-case.jpg`. Swap in another restaurant and the idea fails.
+## How it's built
+Plain HTML files made at build time, one small script, no framework in the browser. `src/data` holds every fact, price and review. `scripts/test-site.mjs` clicks through the site with form posts intercepted. `scripts/vitals.mjs` measures speed on a slowed-down phone.
 
-Runners-up: "the clock" (the site opens on the meal being served now) lives on as the live
-open/closed line in the hero. "Mammoth" (everything served too big) lives on in the type scale.
+## Assumptions the owners need to confirm
+- Prices come from the printed menu PDF. Is that menu still current?
+- Weekly specials come from recent reviews and posts.
+- "Since 1985" was removed. The press says Becky Rogers opened Becker's in 2019.
+- The room seats 40 and the bar is called The Breakroom.
+- Muffin boxes can be requested online. The form asks; it does not take an order.
+- Catering for 12 to 200, by drop-off, buffet or full setup, comes from the old site.
+- Holiday hours are unknown, so the site says to call first on holidays.
 
-## Palette (all from the case photo and the printed menu)
+## Photos
+All food and crew photos are the restaurant's own. No stock and no generated photos.
 
-| Role | Value | Source |
-|---|---|---|
-| ground | `#f5f3ef` | the white trays |
-| ink / dark field | `#17141a` | tent-card black |
-| muted | `#46404b`, `#625c67` | AA on ground |
-| line / stainless | `#dcd8d0`, `#cfcac1` | shelf rails |
-| accent | `#45269c` | the purple from the logo (logo colours are purple, white, black) |
-| second field | `#45269c` | The Breakroom purple on the menu cover; bar and events only |
+The home plate and the bases crop the photos. Straight edges trim the sides and bottom, and tall food can spill over the top. Only the strawberry pie and the chocolate cake stand alone, because only those were photographed whole. Some backgrounds were removed. Never invent a plate edge that isn't in the photo. The crop settings are `FIT` and `KEEP` in `src/components/ui.tsx`.
 
-Token names from the earlier build (`brick`, `steel`, `gold`, `cream`) are kept and remapped
-so every page inherits the system.
-
-## Type
-
-- Display: Bricolage Grotesque 800, tracking -0.03 to -0.045em, leading 0.92 to 1.02.
-- Text and UI: Hanken Grotesk, 18px body for an older crowd.
-- Tent cards only: Knewave, the brush lettering on the real cards. Never for body or headings.
-
-## Shape, grid, rhythm
-
-- Radius: 3 to 4px on cards and buttons, 6px on photos and panels. Nothing pill-shaped.
-- 12 columns, content hangs from columns 1 and 7.
-- Section rhythm varies: split case hero, black rail, asymmetric muffin shelf, full-width index
-  rows, photo wall, purple field, one large quote, black visit finale.
-
-## Motion language
-
-- One ease: `cubic-bezier(0.2, 0.8, 0.2, 1)`. Reveals slide 30px from the side over 0.7s.
-- Buttons: the fill slides up from below. Nav links: an underline slides in from the left.
-- Index rows: a black tray slides across and the photo slides in.
-- Tent cards tip 3 degrees when their link is pointed at; the photo nudges forward.
-- Idle: the glass reflection drifts across the case (17s, alternate). Off under reduced motion.
-- No loader, no WebGL, no smooth-scroll library: a restaurant site should open instantly.
-
-## Decisions written down
-
-- Food photos are 960px phone shots, so they are shown small and sharp on shelves instead of
-  stretched full-bleed under a tint.
-- The nav is always a solid light bar; no transparent-over-photo state.
-- The desktop floating Directions / Call cluster and the chat teaser popup are removed. Phone
-  is in the nav on every page; chat and listen remain as single buttons.
-- The Breakroom is not named in copy until the owner confirms what it is. Only its purple is used.
-
-## Hero flow (added 2026-12-14)
-
-Every page hero (home, inner pages, 404) sits on a moving purple field, `HeroFlow` plus `.hero-flow` in `src/index.css`: three slow currents of lighter and deeper purple, three ribbon lines drifting sideways, and a poured-glaze wave edge that flows into the next section. Transforms only, off under reduced motion. Inside it the accent token turns to ink and the highlight to pale lavender so buttons and focus stay visible.
+The muffins and the crew shirt are drawings made in code. A photo of the private room and a second crew photo are still missing.

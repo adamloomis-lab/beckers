@@ -38,10 +38,10 @@ if (!key && !endpoint) {
   process.exit(1)
 }
 
-// Routes to narrate. Mirrors src/lib/seo.ts ALL_ROUTES minus policy pages.
-const ROUTES = ['/', '/menu', '/catering', '/careers', '/contact']
+// Routes to narrate: every page people read, minus the policy and town pages.
+const ROUTES = ['/', '/menu/', '/bakery/', '/catering/', '/private-room/', '/our-story/', '/careers/', '/contact/']
 
-const slugFor = (path) => (path === '/' ? 'home' : path.replace(/^\//, '').replace(/\//g, '-'))
+const slugFor = (path) => (path === '/' ? 'home' : path.replace(/^\/|\/$/g, '').replace(/\//g, '-'))
 const hash = (spoken) => createHash('sha1').update(spoken).digest('hex').slice(0, 12)
 
 // Load prerendered HTML from dist for a route.

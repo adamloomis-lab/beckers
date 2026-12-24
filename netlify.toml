@@ -8,7 +8,6 @@
 [functions]
   directory = "netlify/functions"
 
-# Voice stack endpoints. Per-function, not wildcard, so nothing else is caught.
 [[redirects]]
   from = "/api/tts"
   to = "/.netlify/functions/tts"
@@ -19,13 +18,17 @@
   to = "/.netlify/functions/chat"
   status = 200
 
-# Prerendered per-route HTML is served directly (Netlify serves existing files
-# before applying this fallback). The fallback only catches client-side routes
-# that have no prerendered file.
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+# There is no catch-all rewrite on purpose. Every page is a real file, so a
+# wrong address gets dist/404.html with a real 404, and a form post that fails
+# can't come back looking like it worked.
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
 
 [[headers]]
   for = "/assets/*"
@@ -33,11 +36,11 @@
     Cache-Control = "public, max-age=31536000, immutable"
 
 [[headers]]
-  for = "/images/*"
+  for = "/fonts/*"
   [headers.values]
-    Cache-Control = "public, max-age=2592000"
+    Cache-Control = "public, max-age=31536000, immutable"
 
 [[headers]]
-  for = "/videos/*"
+  for = "/img/*"
   [headers.values]
     Cache-Control = "public, max-age=2592000"

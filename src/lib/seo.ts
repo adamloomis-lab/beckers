@@ -1,314 +1,92 @@
-import {
-  company,
-  openingHours,
-  reviews,
-  ratingSummary,
-  menuSections,
-  faqs,
-  type MenuGroup,
-} from '../data/site'
+import { menuSections } from '../data/menu'
+import { profiles, reviews, site, week } from '../data/site'
+import { towns } from '../data/towns'
 
-// Production target domain. Canonicals, sitemap, OG and schema all point here so
-// SEO value lands on the live host the moment DNS flips from the old Duda site.
-export const SITE_URL = 'https://www.beckersashtabula.com'
+export const SITE_URL = site.url
+type Meta = { title: string; description: string; noindex?: boolean }
 
-const OG_IMAGE = '/images/hero.jpg'
-
-export const abs = (path: string) => `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`
-
-// Netlify serves pages with a trailing slash; keep canonical/sitemap URLs aligned.
-export const pageUrl = (path: string) =>
-  abs(path === '/' ? '/' : path.endsWith('/') ? path : `${path}/`)
-
-function openingHoursSpec() {
-  return openingHours.map((o) => ({
-    '@type': 'OpeningHoursSpecification',
-    dayOfWeek: o.days,
-    opens: o.opens,
-    closes: o.closes,
-  }))
+const meta: Record<string, Meta> = {
+  '/': { title: 'Becker’s Restaurant | Homestyle food in Ashtabula, Ohio', description: 'Breakfast all day, lunch in a bread bowl, and homestyle dinners at Becker’s in Ashtabula, Ohio. Open seven days a week from 7 am. See the menu.' },
+  '/menu/': { title: 'Menu and prices | Becker’s Restaurant, Ashtabula', description: 'The full Becker’s menu with prices: all day breakfast, burgers, bread bowl salads, homestyle dinners, 55+ plates, bakery and bar in Ashtabula, Ohio.' },
+  '/bakery/': { title: 'Fresh muffins, pies and cakes | Becker’s, Ashtabula', description: 'Mammoth muffins, fruit pies, cookies and cakes baked at Becker’s in Ashtabula, Ohio. Buy three mammoth muffins and get three free.' },
+  '/catering/': { title: 'Catering in Ashtabula County | Becker’s Restaurant', description: 'Homestyle catering for reunions, work lunches, showers and funeral meals across Ashtabula County, Ohio. Tell Becker’s the date and get a quote.' },
+  '/private-room/': { title: 'Private party room in Ashtabula, Ohio | Becker’s', description: 'Book the private room at Becker’s in Ashtabula, Ohio for up to 40 guests. Showers, birthdays and work lunches with a full menu, bakery and bar.' },
+  '/our-story/': { title: 'Our story | Becker’s Restaurant, Ashtabula, Ohio', description: 'How Becky Rogers went from working at the Perkins on West Prospect Road to owning Becker’s, the Ashtabula restaurant named for her softball nickname.' },
+  '/careers/': { title: 'Restaurant jobs in Ashtabula, Ohio | Becker’s', description: 'Becker’s Restaurant in Ashtabula, Ohio is looking for servers, line cooks, dishwashers, prep cooks and hosts. Apply online in about two minutes.' },
+  '/contact/': { title: 'Hours, directions and contact | Becker’s, Ashtabula', description: 'Becker’s Restaurant is at 1601 West Prospect Road in Ashtabula, Ohio. Open 7 am to 9 pm Monday to Saturday and 7 am to 4 pm Sunday.' },
+  '/privacy/': { title: 'Privacy | Becker’s Restaurant', description: 'What the Becker’s Restaurant website collects, how it is used, and how to have your information updated or deleted.' },
+  '/terms/': { title: 'Terms of use | Becker’s Restaurant', description: 'The terms for using the Becker’s Restaurant website, including menu prices, forms, bookings and the chat helper.' },
+  '/accessibility/': { title: 'Accessibility | Becker’s Restaurant', description: 'How the Becker’s Restaurant website and dining room are set up for everybody, and how to tell us when something does not work.' },
+  '/thank-you/': { title: 'Thanks | Becker’s Restaurant', description: 'Your message is on its way to Becker’s Restaurant in Ashtabula, Ohio.', noindex: true },
+  ...Object.fromEntries(towns.map((t) => [`/${t.slug}/`, { title: t.title, description: t.description }])),
 }
+export const metaFor = (path: string): Meta =>
+  meta[path] ?? { title: 'Page not found | Becker’s Restaurant', description: 'That page is not here, but the menu, hours and directions for Becker’s Restaurant in Ashtabula, Ohio are.', noindex: true }
 
-function aggregateRating() {
-  return {
-    '@type': 'AggregateRating',
-    ratingValue: ratingSummary.value,
-    reviewCount: String(ratingSummary.count),
-    bestRating: '5',
-    worstRating: '1',
-  }
-}
+const plain = (s: string) => s.replace(/’/g, "'")
+const names: Record<string, string> = { '/menu/': 'Menu', '/bakery/': 'Bakery', '/catering/': 'Catering', '/private-room/': 'Private room', '/our-story/': 'Our story', '/careers/': 'Jobs', '/contact/': 'Visit', ...Object.fromEntries(towns.map((t) => [`/${t.slug}/`, t.name])) }
 
-function reviewNodes() {
-  return reviews.map((r) => ({
-    '@type': 'Review',
-    reviewBody: r.quote,
-    author: { '@type': 'Person', name: r.name },
-    reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5' },
-  }))
-}
-
-export function restaurantSchema() {
-  const a = company.address
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Restaurant',
-    '@id': `${SITE_URL}/#restaurant`,
-    name: company.name,
-    url: SITE_URL,
-    image: abs(OG_IMAGE),
-    logo: abs('/images/logo.png'),
-    telephone: company.phone,
-    email: company.email,
-    priceRange: '$$',
-    servesCuisine: ['American', 'Breakfast', 'Brunch', 'Lunch', 'Dinner', 'Comfort Food'],
-    description: company.shortBlurb,
-    slogan: company.tagline,
-    hasMenu: pageUrl('/menu'),
-    acceptsReservations: 'True',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: a.street,
-      addressLocality: a.city,
-      addressRegion: a.state,
-      postalCode: a.zip,
-      addressCountry: 'US',
+export function jsonLd(path: string) {
+  const id = `${SITE_URL}/#restaurant`
+  const graph: object[] = [
+    {
+      '@type': ['Restaurant', 'Bakery'], '@id': id, name: plain(site.name), url: `${SITE_URL}/`,
+      image: `${SITE_URL}/og.jpg`, logo: `${SITE_URL}/logo-black.svg`, telephone: '+1-440-993-1131', email: site.email,
+      address: { '@type': 'PostalAddress', streetAddress: site.street, addressLocality: site.city, addressRegion: site.region, postalCode: site.zip, addressCountry: 'US' },
+      geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng },
+      hasMap: 'https://www.google.com/maps?cid=13034533971716987153',
+      openingHoursSpecification: [
+        { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '07:00', closes: '21:00' },
+        { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Sunday', opens: '07:00', closes: '16:00' },
+      ],
+      servesCuisine: ['American', 'Breakfast', 'Homestyle'], priceRange: '$', hasMenu: `${SITE_URL}/menu/`,
+      sameAs: profiles.map((p) => p.url), areaServed: ['Ashtabula', ...towns.map((t) => t.name)].map((n) => ({ '@type': 'City', name: `${n}, Ohio` })),
     },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: company.geo.lat,
-      longitude: company.geo.lng,
-    },
-    areaServed: [
-      { '@type': 'City', name: 'Ashtabula, OH' },
-      { '@type': 'AdministrativeArea', name: 'Ashtabula County, OH' },
-    ],
-    openingHoursSpecification: openingHoursSpec(),
-    aggregateRating: aggregateRating(),
-    review: reviewNodes(),
-    sameAs: [company.social.facebook, company.social.yelp, company.social.instagram],
-  }
+    { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, url: `${SITE_URL}/`, name: plain(site.name), publisher: { '@id': id } },
+  ]
+  if (names[path])
+    graph.push({ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` }, { '@type': 'ListItem', position: 2, name: names[path], item: SITE_URL + path }] })
+  if (path === '/menu/')
+    graph.push({
+      '@type': 'Menu', name: `${plain(site.name)} menu`, url: `${SITE_URL}/menu/`,
+      hasMenuSection: menuSections.map((s) => ({
+        '@type': 'MenuSection', name: s.title,
+        hasMenuSection: s.groups.filter((g) => g.items.length).map((g) => ({
+          '@type': 'MenuSection', name: g.title,
+          hasMenuItem: g.items.map((i) => {
+            const p = i.price?.match(/\d+\.\d\d/)?.[0]
+            return { '@type': 'MenuItem', name: i.name, ...(i.desc ? { description: i.desc } : {}), ...(p ? { offers: { '@type': 'Offer', price: p, priceCurrency: 'USD' } } : {}) }
+          }),
+        })),
+      })),
+    })
+  if (path === '/catering/') graph.push({ '@type': 'Service', name: 'Catering', provider: { '@id': id }, areaServed: { '@type': 'AdministrativeArea', name: 'Ashtabula County, Ohio' } })
+  return { '@context': 'https://schema.org', '@graph': graph }
 }
 
-export function websiteSchema() {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    '@id': `${SITE_URL}/#website`,
-    url: SITE_URL,
-    name: company.name,
-    publisher: { '@id': `${SITE_URL}/#restaurant` },
-  }
+export function llms() {
+  const menu = menuSections.map((s) => `### ${s.title}\n` + s.groups.map((g) => `${g.title}: ${g.items.map((i) => i.name + (i.price ? ` (${i.price})` : '')).join('; ') || g.note}`).join('\n')).join('\n\n')
+  return `# Becker's Restaurant
+
+> Homestyle restaurant and bakery at ${site.street}, Ashtabula, Ohio ${site.zip}. Breakfast all day, lunch and dinner, seven days a week. Phone ${site.phone}.
+
+## Hours
+${week.map((d) => `- ${d.day}: ${d.open} am to ${d.close} pm`).join('\n')}
+
+Holiday hours may differ. Call first.
+
+## Pages
+${Object.keys(meta).filter((p) => !meta[p].noindex).map((p) => `- [${meta[p].title}](${SITE_URL}${p}): ${meta[p].description}`).join('\n')}
+
+## Good to know
+- Private room for up to 40 guests, catering across Ashtabula County, and a full bar (21 and up with ID).
+- Buy three mammoth muffins, get three free.
+- Entrance, parking, restroom and seating are wheelchair accessible.
+- A guest on Google, ${reviews.pancakes.name}: "${reviews.pancakes.text}"
+
+## Menu
+Prices are from the printed menu and can change.
+
+${menu}
+`
 }
-
-// Extract a numeric price (first number) for schema Offers; undefined if none.
-function parsePrice(price?: string): string | undefined {
-  if (!price) return undefined
-  const m = price.match(/(\d+(?:\.\d+)?)/)
-  return m ? m[1] : undefined
-}
-
-function menuSectionSchema(group: MenuGroup) {
-  return {
-    '@type': 'MenuSection',
-    name: group.title,
-    ...(group.note ? { description: group.note } : {}),
-    hasMenuItem: group.items.map((it) => {
-      const price = parsePrice(it.price)
-      return {
-        '@type': 'MenuItem',
-        name: it.name,
-        ...(it.desc ? { description: it.desc } : {}),
-        ...(price ? { offers: { '@type': 'Offer', price, priceCurrency: 'USD' } } : {}),
-      }
-    }),
-  }
-}
-
-export function menuSchema() {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Menu',
-    '@id': `${SITE_URL}/menu/#menu`,
-    name: "Becker's Restaurant Menu",
-    url: pageUrl('/menu'),
-    inLanguage: 'en-US',
-    provider: { '@id': `${SITE_URL}/#restaurant` },
-    hasMenuSection: menuSections.map((s) => ({
-      '@type': 'MenuSection',
-      name: s.title,
-      description: s.tagline,
-      hasMenuSection: s.groups.map(menuSectionSchema),
-    })),
-  }
-}
-
-function faqSchema() {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqs.map((f) => ({
-      '@type': 'Question',
-      name: f.q,
-      acceptedAnswer: { '@type': 'Answer', text: f.a },
-    })),
-  }
-}
-
-function breadcrumb(items: { name: string; path: string }[]) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: items.map((it, i) => ({
-      '@type': 'ListItem',
-      position: i + 1,
-      name: it.name,
-      item: pageUrl(it.path),
-    })),
-  }
-}
-
-export type PageMeta = {
-  title: string
-  description: string
-  canonical: string
-  ogImage: string
-  jsonLd: object[]
-}
-
-export function getPageMeta(rawPath: string): PageMeta {
-  const path = rawPath !== '/' ? rawPath.replace(/\/$/, '') : '/'
-  const ogImage = abs(OG_IMAGE)
-
-  switch (path) {
-    case '/':
-      return {
-        title: "Becker's Restaurant | Homestyle Cooking in Ashtabula, OH",
-        description: `${company.shortBlurb} Open Mon-Sat 7am-9pm, Sun 7am-4pm. Call ${company.phone}.`,
-        canonical: pageUrl('/'),
-        ogImage,
-        jsonLd: [restaurantSchema(), websiteSchema(), faqSchema()],
-      }
-    case '/menu':
-      return {
-        title: "Menu | Becker's Restaurant, Ashtabula OH",
-        description:
-          'Breakfast served all day, hearty lunches, and homestyle dinner classics, plus a full bar and a fresh in-house bakery. See the full Becker’s menu: favorites, omelets, burgers, sandwiches, dinners, seafood, and a 55+ menu.',
-        canonical: pageUrl('/menu'),
-        ogImage: abs('/images/gallery-breakfast-burger.jpg'),
-        jsonLd: [
-          restaurantSchema(),
-          menuSchema(),
-          breadcrumb([
-            { name: 'Home', path: '/' },
-            { name: 'Menu', path: '/menu' },
-          ]),
-        ],
-      }
-    case '/catering':
-      return {
-        title: "Catering | Becker's Restaurant, Ashtabula OH",
-        description:
-          'Catering for parties, work events, showers, reunions, and memorial meals across Ashtabula County. We bring the food, you enjoy the day. Call (440) 993-1131.',
-        canonical: pageUrl('/catering'),
-        ogImage: abs('/images/catering-roast.jpg'),
-        jsonLd: [
-          restaurantSchema(),
-          {
-            '@context': 'https://schema.org',
-            '@type': 'Service',
-            serviceType: 'Event Catering',
-            provider: { '@id': `${SITE_URL}/#restaurant` },
-            areaServed: { '@type': 'AdministrativeArea', name: 'Ashtabula County, OH' },
-            url: pageUrl('/catering'),
-          },
-          breadcrumb([
-            { name: 'Home', path: '/' },
-            { name: 'Catering', path: '/catering' },
-          ]),
-        ],
-      }
-    case '/careers':
-      return {
-        title: "Careers | Join the Becker's Team in Ashtabula, OH",
-        description:
-          'Now hiring servers, line cooks, dishwashers, prep, and hosts at Becker’s Restaurant in Ashtabula. Steady hours, fair pay, meals on shift, and real growth. Apply online.',
-        canonical: pageUrl('/careers'),
-        ogImage: abs('/images/staff.jpg'),
-        jsonLd: [
-          restaurantSchema(),
-          breadcrumb([
-            { name: 'Home', path: '/' },
-            { name: 'Join Our Team', path: '/careers' },
-          ]),
-        ],
-      }
-    case '/contact':
-      return {
-        title: "Contact Becker's Restaurant | Ashtabula, OH",
-        description: `Call, message, or stop by. Becker’s Restaurant is at ${company.addressOneLine}, open seven days a week. Reservations, catering, and private room bookings welcome.`,
-        canonical: pageUrl('/contact'),
-        ogImage: abs('/images/banner-contact.jpg'),
-        jsonLd: [
-          restaurantSchema(),
-          faqSchema(),
-          {
-            '@context': 'https://schema.org',
-            '@type': 'ContactPage',
-            url: pageUrl('/contact'),
-            about: { '@id': `${SITE_URL}/#restaurant` },
-          },
-          breadcrumb([
-            { name: 'Home', path: '/' },
-            { name: 'Contact', path: '/contact' },
-          ]),
-        ],
-      }
-    case '/privacy':
-      return {
-        title: "Privacy Policy | Becker's Restaurant",
-        description:
-          'How Becker’s Restaurant collects, uses, and protects information submitted through this website.',
-        canonical: pageUrl('/privacy'),
-        ogImage,
-        jsonLd: [breadcrumb([{ name: 'Home', path: '/' }, { name: 'Privacy Policy', path: '/privacy' }])],
-      }
-    case '/terms':
-      return {
-        title: "Terms of Service | Becker's Restaurant",
-        description: 'The terms that govern your use of the Becker’s Restaurant website.',
-        canonical: pageUrl('/terms'),
-        ogImage,
-        jsonLd: [breadcrumb([{ name: 'Home', path: '/' }, { name: 'Terms of Service', path: '/terms' }])],
-      }
-    case '/accessibility':
-      return {
-        title: "Accessibility Statement | Becker's Restaurant",
-        description:
-          'Our commitment to making the Becker’s Restaurant website accessible to everyone, and how to reach us about accessibility.',
-        canonical: pageUrl('/accessibility'),
-        ogImage,
-        jsonLd: [breadcrumb([{ name: 'Home', path: '/' }, { name: 'Accessibility', path: '/accessibility' }])],
-      }
-    default:
-      return {
-        title: "Page Not Found | Becker's Restaurant",
-        description:
-          "Sorry, we couldn't find that page. Becker’s Restaurant is Ashtabula’s homestyle spot for breakfast, lunch, and dinner.",
-        canonical: pageUrl(path),
-        ogImage,
-        jsonLd: [restaurantSchema()],
-      }
-  }
-}
-
-export const ALL_ROUTES: string[] = [
-  '/',
-  '/menu',
-  '/catering',
-  '/careers',
-  '/contact',
-  '/privacy',
-  '/terms',
-  '/accessibility',
-]

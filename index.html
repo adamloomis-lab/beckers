@@ -1,57 +1,20 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Becker's Restaurant | Homestyle Cooking in Ashtabula, OH</title>
-    <meta
-      name="description"
-      content="Becker's Restaurant in Ashtabula, OH. Breakfast, lunch, and dinner served seven days a week. Big portions, real homestyle cooking, and a warm, family-friendly table. Call (440) 993-1131." />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta name="theme-color" content="#17141a" />
-
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="apple-touch-icon" href="/favicon.png" />
-
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2" />
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2" />
-    <!--SEO_HEAD-->
-    <!-- Self-hosted accessibility comfort toolbar (font size, contrast, links,
-         spacing). Themed to the Becker's tent-card black. -->
-    <script defer src="/accessibility-widget.js" data-accent="#17141a" data-position="left"></script>
-    <!-- Gate scroll-reveal styles on JS so no-JS / failed-bundle visitors see all content. -->
-    <script>
-      document.documentElement.classList.add('reveal-ready')
-    </script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#2b1466" />
+    <!--HEAD-->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/styles/site.css" />
+    <script>document.documentElement.classList.add("js")</script>
+    <script type="module" src="/src/client/main.ts"></script>
+    <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.pdf"}}]},"eagerness":"moderate"}]}</script>
   </head>
   <body>
-    <!-- Hidden static forms so Netlify detects them (and their fields) at build
-         time. The live React forms post to these names. -->
-    <form name="contact" netlify netlify-honeypot="bot-field" hidden>
-      <input type="text" name="firstName" />
-      <input type="text" name="lastName" />
-      <input type="email" name="email" />
-      <input type="tel" name="phone" />
-      <input type="text" name="subject" />
-      <textarea name="message"></textarea>
-    </form>
-    <form name="application" netlify netlify-honeypot="bot-field" hidden>
-      <input type="text" name="name" />
-      <input type="email" name="email" />
-      <input type="tel" name="phone" />
-      <input type="text" name="position" />
-      <textarea name="message"></textarea>
-    </form>
-    <form name="catering" netlify netlify-honeypot="bot-field" hidden>
-      <input type="text" name="name" />
-      <input type="email" name="email" />
-      <input type="tel" name="phone" />
-      <input type="text" name="eventDate" />
-      <input type="text" name="guests" />
-      <input type="text" name="eventType" />
-      <textarea name="message"></textarea>
-    </form>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <!--APP-->
   </body>
 </html>
